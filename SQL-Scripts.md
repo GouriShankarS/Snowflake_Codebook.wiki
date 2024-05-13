@@ -146,3 +146,9 @@ create or replace task my_log_task_001
 as
    insert into my_logging_01(user_name,role_name,db_name,schema_name,wh_name) values (current_user(),current_role(),current_database(),current_schema(),current_warehouse());
    
+-- start the task
+alter task my_log_task_001 resume;
+
+-- check the information schema for 
+select *  from table(information_schema.task_history()) where name ='MY_LOG_TASK_001' order by scheduled_time;
+select * from my_logging_01;
