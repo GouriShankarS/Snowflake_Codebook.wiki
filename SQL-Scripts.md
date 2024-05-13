@@ -108,3 +108,6 @@ insert into t01 (c1) values ('1');
 use role analyst01;
 use schema db01.schema01
 select * from t01;
+
+### show roles;
+### show roles like '%01%';
