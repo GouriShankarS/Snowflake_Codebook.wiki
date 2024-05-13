@@ -45,8 +45,8 @@ is_role_in_session()
     set my_search_path = current_schemas();
     select $my_search_path;
     select * from table(strtok_split_to_table($my_search_path,',')) f;
-
-**# Snowflake Role Hierarchy & Context functions**
+ 
+# **Snowflake Role Hierarchy & Context functions**
 
 USE ROLE securityadmin;
 
