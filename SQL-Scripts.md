@@ -47,6 +47,7 @@ is_role_in_session()
     select * from table(strtok_split_to_table($my_search_path,',')) f;
 
 **# Snowflake Role Hierarchy & Context functions**
+
 USE ROLE securityadmin;
 
 CREATE ROLE admin01; -- who can create all objects
