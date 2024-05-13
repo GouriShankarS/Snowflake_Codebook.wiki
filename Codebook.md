@@ -30,3 +30,5 @@ invoker_role()
 invoker_share()
 is_granted_to_invoker_role()
 is_role_in_session()
+
+**show functions like 'CURRENT%';**
