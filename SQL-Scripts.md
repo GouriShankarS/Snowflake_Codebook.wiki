@@ -152,3 +152,11 @@ alter task my_log_task_001 resume;
 -- check the information schema for 
 select *  from table(information_schema.task_history()) where name ='MY_LOG_TASK_001' order by scheduled_time;
 select * from my_logging_01;
+
+# **Date Time Context Functions**
+select 
+    current_date(),
+    current_time(),
+    current_timestamp(),
+    sysdate()
+    ;
