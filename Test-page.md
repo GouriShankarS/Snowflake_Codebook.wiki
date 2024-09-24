@@ -1,5 +1,5 @@
 /* Step 1: Sort dataset by member_id and event_start_date */
-proc sort data=BHA_cfacts_plus out=claims_sorted;
+proc sort data=main out=claims_sorted;
     by member_id event_start_date;
 run;
 
