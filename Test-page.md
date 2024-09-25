@@ -25,3 +25,15 @@
         if (event_start_date - first_event_date) <= 7 and 
            subgroup in ('INITIAL CONSULTATION', 'NON-SURGICAL THERAPIES') then diagnostic_7days_flag = 1;
     end;
+
+ /* Step 2.5: Mark when a FOLLOW-UP CONSULTATION is found */
+    if subgroup = 'FOLLOW-UP CONSULTATION' then followup_flag = 1;
+
+    /* Final non-fragmented flag logic */
+    if initial_consult_flag = 1 then non_frag_flag = 1;
+    else if diagnostic_flag = 1 and followup_flag = 0 then non_frag_flag = 1;
+    else if diagnostic_flag = 1 and diagnostic_7days_flag = 1 then non_frag_flag = 1;
+    else if missing(event_end_date) then non_frag_flag = 1;
+    else non_frag_flag = 0;
+
+run;
