@@ -60,4 +60,23 @@ Benefits of Using Audiences in Power BI Apps
 ✅ Simplified App Management: One app serves multiple departments with different needs.
 ✅ Reduces Report Duplication: No need to create multiple apps for different user groups.
 
+How It Works When a New User Requests Access to a Power BI App
+User Tries to Open the App but Lacks Access
+If a user does not have access to the Power BI App, they will see a message saying:
+"You don’t have permission to view this app. Request access from the owner."
+They can click “Request Access”, which sends an email to the App owner(s).
+App Owner Receives an Access Request Email
+The workspace admins (owners of the app) receive an email notification from Power BI.
+The email contains the user’s details and a link to manage access in Power BI.
+Approving the Request and Assigning the User to the Right Audience
+The app owner must manually grant access by following these steps:
+Open Power BI Service (app.powerbi.com).
+Navigate to the workspace where the app is published.
+Click “Update App” (top-right corner).
+Go to the Audience section.
+Find the correct audience group for the user.
+Add the user’s email address in that audience.
+Click “Update App” to save changes.
+The user will then receive an email notification with a link to the App.
+
 
