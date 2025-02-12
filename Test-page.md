@@ -60,6 +60,9 @@ Benefits of Using Audiences in Power BI Apps
 ✅ Simplified App Management: One app serves multiple departments with different needs.
 ✅ Reduces Report Duplication: No need to create multiple apps for different user groups.
 
+
+When a new user requests access to a Power BI App, you need to manually approve their access and assign them to the correct audience group. However, Power BI does not have a built-in “approval workflow” for app access requests. Instead, the process works like this:
+
 How It Works When a New User Requests Access to a Power BI App
 User Tries to Open the App but Lacks Access
 If a user does not have access to the Power BI App, they will see a message saying:
