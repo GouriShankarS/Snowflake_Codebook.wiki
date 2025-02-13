@@ -4,6 +4,9 @@
 ![image](https://github.com/user-attachments/assets/5c481b99-a1be-4532-9b50-747c63a78585)
 ## Objects in Snowflake
 ![image](https://github.com/user-attachments/assets/87daf202-d329-4e81-9d3e-23cf4987be93)
+## SnowSQL 
+![image](https://github.com/user-attachments/assets/0da14354-8ee8-4396-8ef7-cd08d418d7e9)
+
 
 
 
