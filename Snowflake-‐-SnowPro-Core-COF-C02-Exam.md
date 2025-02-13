@@ -12,6 +12,10 @@
 ![image](https://github.com/user-attachments/assets/56e563a1-e789-4e08-b5ae-530349f39d31)
 ## Named Stage
 ![image](https://github.com/user-attachments/assets/5ba901a8-372d-4c74-935e-36b86808121d)
+##Internal Stage - Use case example
+![image](https://github.com/user-attachments/assets/fafc133a-86a6-4632-9499-e5ecc438fc57)
+![image](https://github.com/user-attachments/assets/1053be98-a2da-4bd3-8a56-1d3905e87316)
+
 
 
 
