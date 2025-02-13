@@ -10,6 +10,10 @@
 ![image](https://github.com/user-attachments/assets/e9b47964-9eab-4495-b293-d9e531b13e4c)
 ## Table Stage
 ![image](https://github.com/user-attachments/assets/56e563a1-e789-4e08-b5ae-530349f39d31)
+## Named Stage
+![image](https://github.com/user-attachments/assets/5ba901a8-372d-4c74-935e-36b86808121d)
+
+
 
 
 
