@@ -6,6 +6,8 @@
 ![image](https://github.com/user-attachments/assets/87daf202-d329-4e81-9d3e-23cf4987be93)
 ## SnowSQL 
 ![image](https://github.com/user-attachments/assets/0da14354-8ee8-4396-8ef7-cd08d418d7e9)
+## Stages
+![image](https://github.com/user-attachments/assets/4a9b05ea-38c8-4798-bf75-3579e64fa525)
 ## Internal Stages -  User Stage
 ![image](https://github.com/user-attachments/assets/e9b47964-9eab-4495-b293-d9e531b13e4c)
 ## Table Stage
