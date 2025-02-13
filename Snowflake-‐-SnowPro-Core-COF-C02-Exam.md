@@ -8,6 +8,8 @@
 ![image](https://github.com/user-attachments/assets/0da14354-8ee8-4396-8ef7-cd08d418d7e9)
 ## Internal Stages -  User Stage
 ![image](https://github.com/user-attachments/assets/e9b47964-9eab-4495-b293-d9e531b13e4c)
+## Table Stage
+![image](https://github.com/user-attachments/assets/56e563a1-e789-4e08-b5ae-530349f39d31)
 
 
 
