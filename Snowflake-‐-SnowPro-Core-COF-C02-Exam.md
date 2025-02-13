@@ -17,6 +17,8 @@
 ##Internal Stage - Use case example
 ![image](https://github.com/user-attachments/assets/fafc133a-86a6-4632-9499-e5ecc438fc57)
 ![image](https://github.com/user-attachments/assets/1053be98-a2da-4bd3-8a56-1d3905e87316)
+## External Stage
+![image](https://github.com/user-attachments/assets/ceb89815-9d0c-42ee-8962-e7dc657c0604)
 
 
 
