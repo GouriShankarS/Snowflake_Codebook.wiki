@@ -1,14 +1,37 @@
-Your Claims Pathway Dataset is a structured dataset built from private medical insurance claims data, designed to track patient journeys through different stages of healthcare treatment. Each pathway_id represents a unique sequence of medical events for a member, allowing you to analyze how patients move through diagnostic, treatment, and follow-up phases.
+import pandas as pd
+import numpy as np
+from prophet import Prophet
+from sklearn.model_selection import TimeSeriesSplit
 
-Key Features of the Dataset:
-Structured Pathways – Claims are grouped into pathways based on shared pathway_id, providing a longitudinal view of patient care.
-Event-Level Detail – Each claim includes attributes such as event type, subgroup, procedure code, impairment code, and key dates (event start, FDOS, pathway start, etc.).
-Fragmentation Analysis – Pathways are flagged as fragmented or non-fragmented based on your custom logic, identifying inefficiencies in care delivery.
-Overlap Insights – The dataset tracks claim recurrence within 9-12 months, helping analyze repeat claims for the same condition or cross-condition transitions.
-Cost and Utilization Metrics – Enables cost analysis per pathway, detection of pre-authorization usage, and tracking of pathways involving surgery.
-Advantages of Using This Dataset:
-Improved Care Pathway Analysis – Helps identify trends in healthcare utilization and inefficiencies in patient journeys.
-Better Cost Insights – Facilitates cost-per-pathway calculations, highlighting areas for cost containment.
-Enhanced Decision-Making – Supports data-driven decisions for insurers, healthcare providers, and policymakers.
-Predictive Insights – Can be used to forecast treatment needs and optimize resource allocation.
-Sales & Marketing Alignment – Helps communicate healthcare evaluation findings to commercial teams.
+# Load datasets
+appointments = pd.read_csv('appointments_data.csv')
+employees = pd.read_csv('employees_data.csv')
+holidays = pd.read_csv('uk_holidays.csv')
+
+# Convert dates
+for df in [appointments, employees, holidays]:
+    df['date'] = pd.to_datetime(df['date'])
+
+# Merge datasets
+merged = pd.merge(appointments, employees, on=['date', 'company_type'])
+merged['rate'] = merged['appointments'] / merged['eligible_employees']
+
+# Add holiday information
+holidays['is_holiday'] = 1
+merged = pd.merge_ordered(merged, holidays[['date', 'is_holiday']], 
+                         on='date', how='left')
+merged['is_holiday'] = merged['is_holiday'].fillna(0)
+
+Feature engineering 
+
+
+# Temporal features
+merged['day_of_week'] = merged['date'].dt.dayofweek
+merged['month'] = merged['date'].dt.month
+merged['year'] = merged['date'].dt.year
+
+# Lag features (3-day rolling average example)
+merged['rolling_rate'] = merged.groupby('company_type')['rate'].transform(
+    lambda x: x.rolling(3, min_periods=1).mean()
+)
+
