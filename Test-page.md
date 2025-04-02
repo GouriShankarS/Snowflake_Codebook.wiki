@@ -1,114 +1,66 @@
+# Step 1: Import Required Libraries
 import pandas as pd
 import numpy as np
-from sklearn.model_selection import train_test_split
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.metrics import mean_absolute_error
 import holidays
 import matplotlib.pyplot as plt
 import seaborn as sns
+from statsmodels.tsa.statespace.sarimax import SARIMAX
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_absolute_error
+from fbprophet import Prophet
 
-# Load datasets
-appointments_df = pd.read_csv('appointments_data.csv')
-employees_df = pd.read_csv('employees_data.csv')
-bank_holidays = pd.read_csv('uk_holidays.csv')
+# Step 2: Load Data
+appointments_df = pd.read_csv("appointments.csv")  # Load appointments data
+employees_df = pd.read_csv("employees.csv")  # Load employees data
+bank_holidays_df = pd.read_csv("uk_bank_holidays.csv")  # Load UK Bank Holidays data
 
-# Merge datasets
-merged_df = pd.merge(appointments_df, employees_df, 
-                    on=['date', 'company_type'], 
-                    how='inner')
+# Step 3: Merge Appointments & Employees Data
+df = pd.merge(appointments_df, employees_df, on=["date", "company_type"], how="inner")
 
-# Create target variable
-merged_df['appointments_per_eligible'] = merged_df['total_appointments'] / merged_df['total_eligible_employees']
+# Step 4: Compute Appointments per Eligible Employee
+df["appointments_per_eligible_employee"] = df["total_appointments"] / df["total_eligible_employees"]
 
-# Convert to datetime
-merged_df['date'] = pd.to_datetime(merged_df['date'])
-bank_holidays['date'] = pd.to_datetime(bank_holidays['date'])
+# Step 5: Convert 'date' column to datetime
+df["date"] = pd.to_datetime(df["date"])
+bank_holidays_df["date"] = pd.to_datetime(bank_holidays_df["date"])
 
-# Feature engineering
-merged_df = merged_df.sort_values('date').set_index('date')
+# Step 6: Mark Bank Holidays
+df["bank_holiday"] = df["date"].isin(bank_holidays_df["date"]).astype(int)
 
-# Create time features
-merged_df['year'] = merged_df.index.year
-merged_df['month'] = merged_df.index.month
-merged_df['day_of_week'] = merged_df.index.dayofweek
-merged_df['day_of_month'] = merged_df.index.day
-merged_df['is_month_end'] = merged_df.index.is_month_end
+# Step 7: Create Date-Based Features
+df["year"] = df["date"].dt.year
+df["month"] = df["date"].dt.month
+df["day_of_week"] = df["date"].dt.dayofweek
 
-# Add bank holidays
-merged_df = pd.merge_asof(merged_df, bank_holidays,
-                         left_index=True,
-                         right_on='date',
-                         direction='nearest')
+# Step 8: Lag & Rolling Features
+df["rolling_avg_7"] = df.groupby("company_type")["appointments_per_eligible_employee"].transform(lambda x: x.rolling(7, min_periods=1).mean())
+df["lag_1"] = df.groupby("company_type")["appointments_per_eligible_employee"].shift(1)
 
-# Lag features
-for lag in [1, 3, 6, 12]:
-    merged_df[f'lag_{lag}_month'] = merged_df.groupby('company_type')['appointments_per_eligible'].shift(lag)
-—————-***********
-Holiday impact analysis
+# Step 9: Train-Test Split
+train = df[df["year"] < 2024]
+test = df[df["year"] == 2024]
 
-# Create holiday impact features
-uk_holidays = holidays.UnitedKingdom()
-merged_df['is_holiday'] = merged_df.index.to_series().apply(lambda x: x in uk_holidays).astype(int)
-merged_df['days_since_holiday'] = (merged_df.index.to_series().diff() / np.timedelta64(1, 'D')).fillna(0)
+# Step 10: Train Time-Series Model (SARIMA)
+sarima_model = SARIMAX(train["appointments_per_eligible_employee"], 
+                        order=(2,1,2), seasonal_order=(1,1,1,12), 
+                        exog=train[["bank_holiday", "day_of_week", "rolling_avg_7"]])
+sarima_result = sarima_model.fit()
 
-*************
-Time series split
+# Step 11: Forecast for 2025
+future_dates = pd.date_range(start="2025-01-01", end="2025-12-31", freq="D")
+future_df = pd.DataFrame({"date": future_dates})
+future_df["bank_holiday"] = future_df["date"].isin(bank_holidays_df["date"]).astype(int)
+future_df["day_of_week"] = future_df["date"].dt.dayofweek
+future_df["rolling_avg_7"] = df["appointments_per_eligible_employee"].rolling(7, min_periods=1).mean().iloc[-1]
 
-# Split data - use last year for validation
-train = merged_df[merged_df.index < '2024-01-01']
-test = merged_df[merged_df.index >= '2024-01-01']
+# Predict for 2025
+future_df["forecast"] = sarima_result.predict(start=len(train), end=len(train)+len(future_df)-1, exog=future_df[["bank_holiday", "day_of_week", "rolling_avg_7"]])
 
-# Handle missing values
-train = train.dropna()
-*********
-Boost example 
-
-from xgboost import XGBRegressor
-
-features = ['month', 'day_of_week', 'is_holiday', 'company_type',
-           'lag_1_month', 'lag_3_month', 'lag_6_month']
-
-# One-hot encode company type
-model_df = pd.get_dummies(train, columns=['company_type'])
-
-X_train = model_df[features]
-y_train = model_df['appointments_per_eligible']
-
-# Initialize and train model
-model = XGBRegressor(objective='reg:squarederror',
-                    n_estimators=1000,
-                    learning_rate=0.05,
-                    early_stopping_rounds=50)
-
-model.fit(X_train, y_train)
-
-****************
-
-Forecast 2025
-
-# Generate future dates
-future_dates = pd.date_range(start='2025-01-01', end='2025-12-31', freq='D')
-
-# Create future dataframe
-future_df = pd.DataFrame(index=future_dates)
-future_df = future_df.merge(bank_holidays, how='left', left_index=True, right_on='date')
-
-# Add features to future data
-future_df['month'] = future_df.index.month
-future_df['day_of_week'] = future_df.index.dayofweek
-future_df['is_holiday'] = future_df.index.isin(uk_holidays).astype(int)
-
-# Add company types (repeat for each type)
-future_df['company_type'] = 'TYPE_A'  # Repeat for all types
-
-# Generate predictions
-future_preds = model.predict(pd.get_dummies(future_df, columns=['company_type'])[features])
-
-*****
-Visualise
-
-plt.figure(figsize=(15, 6))
-sns.lineplot(data=merged_df, x='date', y='appointments_per_eligible', hue='company_type')
-plt.title('Historical Trend')
+# Step 12: Plot Forecast
+plt.figure(figsize=(12,6))
+plt.plot(df["date"], df["appointments_per_eligible_employee"], label="Actual")
+plt.plot(future_df["date"], future_df["forecast"], label="Forecast (2025)", linestyle="dashed")
+plt.axvline(pd.to_datetime("2025-01-01"), color="red", linestyle="--", label="Forecast Start")
+plt.legend()
+plt.title("Forecasted Appointments Per Eligible Employee for 2025")
 plt.show()
-
