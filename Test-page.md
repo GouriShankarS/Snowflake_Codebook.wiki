@@ -35,3 +35,26 @@ smodel = pm.auto_arima(data, start_p=1, start_q=1,
 
 smodel.summary()
 
+code
+# Forecast
+n_periods = 24
+fitted, confint = smodel.predict(n_periods=n_periods, return_conf_int=True)
+index_of_fc = pd.date_range(data.index[-1], periods = n_periods, freq='MS')
+
+# make series for plotting purpose
+fitted_series = pd.Series(fitted, index=index_of_fc)
+lower_series = pd.Series(confint[:, 0], index=index_of_fc)
+upper_series = pd.Series(confint[:, 1], index=index_of_fc)
+
+# Plot
+plt.plot(data)
+plt.plot(fitted_series, color='darkgreen')
+plt.fill_between(lower_series.index, 
+                 lower_series, 
+                 upper_series, 
+                 color='k', alpha=.15)
+
+plt.title("SARIMA - Final Forecast of Drug Sales - Time Series Dataset")
+plt.show()
+
+
