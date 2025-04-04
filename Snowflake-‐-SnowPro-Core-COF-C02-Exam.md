@@ -21,6 +21,8 @@
 ![image](https://github.com/user-attachments/assets/ceb89815-9d0c-42ee-8962-e7dc657c0604)
 ## External Stage - Example
 ![image](https://github.com/user-attachments/assets/07f32369-fed9-4837-9f86-461c3fcc518d)
+## Refencing Stages
+![image](https://github.com/user-attachments/assets/07ec090a-d003-4e7f-851b-1dad925ddb54)
 
 
 
