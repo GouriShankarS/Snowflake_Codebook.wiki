@@ -23,7 +23,8 @@
 ![image](https://github.com/user-attachments/assets/07f32369-fed9-4837-9f86-461c3fcc518d)
 ## Refencing Stages
 ![image](https://github.com/user-attachments/assets/07ec090a-d003-4e7f-851b-1dad925ddb54)
-
+## Stages - Demo
+![image](https://github.com/user-attachments/assets/0321e175-57de-40e9-a74d-aa932fec37e1)
 
 
 
