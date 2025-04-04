@@ -19,6 +19,9 @@
 ![image](https://github.com/user-attachments/assets/1053be98-a2da-4bd3-8a56-1d3905e87316)
 ## External Stage
 ![image](https://github.com/user-attachments/assets/ceb89815-9d0c-42ee-8962-e7dc657c0604)
+## External Stage - Example
+![image](https://github.com/user-attachments/assets/07f32369-fed9-4837-9f86-461c3fcc518d)
+
 
 
 
