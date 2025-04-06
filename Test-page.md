@@ -1,60 +1,59 @@
-Sarima
+WITH base_data AS (
+    -- Deduplicate and rank by created date
+    SELECT DISTINCT
+        member_id,
+        pre_auth_id,
+        pre_auth_number,
+        created_date
+    FROM pre_auth_table
+),
+ordered_data AS (
+    SELECT *,
+        ROW_NUMBER() OVER (PARTITION BY member_id ORDER BY created_date) AS rn
+    FROM base_data
+),
+recursive_flags AS (
+    -- Anchor: first record is always New
+    SELECT
+        member_id,
+        pre_auth_id,
+        pre_auth_number,
+        created_date,
+        rn,
+        created_date AS last_new_date,
+        'New' AS pathway_flag
+    FROM ordered_data
+    WHERE rn = 1
 
-data = pd.read_csv('/kaggle/input/dataset/dataset.txt', parse_dates=['date'], index_col='date')
+    UNION ALL
 
-# Plot
-fig, axes = plt.subplots(2, 1, figsize=(10,5), dpi=100, sharex=True)
-
-# Usual Differencing
-axes[0].plot(data[:], label='Original Series')
-axes[0].plot(data[:].diff(1), label='Usual Differencing')
-axes[0].set_title('Usual Differencing')
-axes[0].legend(loc='upper left', fontsize=10)
-
-
-# Seasonal Differencing
-axes[1].plot(data[:], label='Original Series')
-axes[1].plot(data[:].diff(12), label='Seasonal Differencing', color='green')
-axes[1].set_title('Seasonal Differencing')
-plt.legend(loc='upper left', fontsize=10)
-plt.suptitle('Drug Sales - Time Series Dataset', fontsize=16)
-plt.show()
-
-# !pip3 install pyramid-arima (already done)
-import pmdarima as pm
-
-# Seasonal - fit stepwise auto-ARIMA
-smodel = pm.auto_arima(data, start_p=1, start_q=1,
-                         test='adf',
-                         max_p=3, max_q=3, m=12,
-                         start_P=0, seasonal=True,
-                         d=None, D=1, trace=True,
-                         error_action='ignore',  
-                         suppress_warnings=True, 
-                         stepwise=True)
-
-smodel.summary()
-
-code
-# Forecast
-n_periods = 24
-fitted, confint = smodel.predict(n_periods=n_periods, return_conf_int=True)
-index_of_fc = pd.date_range(data.index[-1], periods = n_periods, freq='MS')
-
-# make series for plotting purpose
-fitted_series = pd.Series(fitted, index=index_of_fc)
-lower_series = pd.Series(confint[:, 0], index=index_of_fc)
-upper_series = pd.Series(confint[:, 1], index=index_of_fc)
-
-# Plot
-plt.plot(data)
-plt.plot(fitted_series, color='darkgreen')
-plt.fill_between(lower_series.index, 
-                 lower_series, 
-                 upper_series, 
-                 color='k', alpha=.15)
-
-plt.title("SARIMA - Final Forecast of Drug Sales - Time Series Dataset")
-plt.show()
-
-
+    -- Recursive step: apply 9-month rule from the most recent "New"
+    SELECT
+        o.member_id,
+        o.pre_auth_id,
+        o.pre_auth_number,
+        o.created_date,
+        o.rn,
+        CASE
+            WHEN o.created_date > DATEADD(MONTH, 9, r.last_new_date)
+                THEN o.created_date  -- This becomes the new reference date
+            ELSE r.last_new_date     -- Carry forward previous reference
+        END AS last_new_date,
+        CASE
+            WHEN o.created_date > DATEADD(MONTH, 9, r.last_new_date)
+                THEN 'New'
+            ELSE 'Existing'
+        END AS pathway_flag
+    FROM ordered_data o
+    JOIN recursive_flags r
+        ON o.member_id = r.member_id
+       AND o.rn = r.rn + 1
+)
+SELECT
+    member_id,
+    pre_auth_id,
+    pre_auth_number,
+    created_date,
+    pathway_flag
+FROM recursive_flags
+ORDER BY member_id, created_date;
