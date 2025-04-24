@@ -160,3 +160,6 @@ select
     current_timestamp(),
     sysdate()
     ;
+
+# **Recursive CTE's**
+![image](https://github.com/user-attachments/assets/c2417c63-a01b-47e8-b997-b6dea02e44b4)
