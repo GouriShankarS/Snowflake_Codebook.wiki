@@ -163,3 +163,5 @@ select
 
 # **Recursive CTE's**
 ![image](https://github.com/user-attachments/assets/c2417c63-a01b-47e8-b997-b6dea02e44b4)
+![image](https://github.com/user-attachments/assets/04cf40a3-69df-445d-a4b4-8a4b1771478a)
+
