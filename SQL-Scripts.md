@@ -166,5 +166,5 @@ select
 ![image](https://github.com/user-attachments/assets/04cf40a3-69df-445d-a4b4-8a4b1771478a)
 ![image](https://github.com/user-attachments/assets/0721456a-bf6e-4204-97fd-9100c9720c17)
 
-**# List @main_db.external_stage.aws_stage; **
+**# List @main_db.external_stage.aws_stage;**
 List files contained in stage
