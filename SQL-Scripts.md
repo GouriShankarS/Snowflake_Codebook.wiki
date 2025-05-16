@@ -170,7 +170,7 @@ select
 List files contained in stage
 
 **DESC STAGE MANAGE_DB.external_stages.aws_stage;**
-
+**File Formats**
 // Creating schema to keep things organized
 CREATE OR REPLACE SCHEMA MANAGE_DB.file_formats;
 
