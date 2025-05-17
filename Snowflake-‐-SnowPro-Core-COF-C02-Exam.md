@@ -33,6 +33,10 @@
 ![image](https://github.com/user-attachments/assets/627cec2f-960f-4d92-8a38-1d0eeec31725)
 ![image](https://github.com/user-attachments/assets/25947d0e-5ae5-4ace-997c-25c86e0543b1)
 ![image](https://github.com/user-attachments/assets/2ca34ba9-d7de-432d-afe0-956452cc5e29)
+## Integration Object
+![image](https://github.com/user-attachments/assets/07f5298e-3642-4881-bb96-8ab869c610cd)
+![image](https://github.com/user-attachments/assets/f3b2492a-7171-42a8-8159-616d47b21965)
+![image](https://github.com/user-attachments/assets/e5a3709e-5cfc-433f-bf43-840bcd9c56bd)
 
 
 
