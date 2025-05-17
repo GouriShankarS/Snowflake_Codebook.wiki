@@ -28,6 +28,11 @@
 ## Copy Into
 ![image](https://github.com/user-attachments/assets/3a2b5bc4-bdbe-4f96-904d-866e9cc387f8)
 ![image](https://github.com/user-attachments/assets/e546ed3b-caef-456b-8557-61542fd955ea)
+## File Format
+![image](https://github.com/user-attachments/assets/fa61c759-2d1b-4117-b710-4d02daaf9407)
+![image](https://github.com/user-attachments/assets/627cec2f-960f-4d92-8a38-1d0eeec31725)
+![image](https://github.com/user-attachments/assets/25947d0e-5ae5-4ace-997c-25c86e0543b1)
+![image](https://github.com/user-attachments/assets/2ca34ba9-d7de-432d-afe0-956452cc5e29)
 
 
 
