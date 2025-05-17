@@ -37,6 +37,11 @@
 ![image](https://github.com/user-attachments/assets/07f5298e-3642-4881-bb96-8ab869c610cd)
 ![image](https://github.com/user-attachments/assets/f3b2492a-7171-42a8-8159-616d47b21965)
 ![image](https://github.com/user-attachments/assets/bcef72df-8996-49c0-9a54-4ac835c84b3d)
+## Snowpipe
+![image](https://github.com/user-attachments/assets/13a74335-2eff-4a9f-b2f4-d664ad3ede2e)
+![image](https://github.com/user-attachments/assets/19354143-1123-4685-ad3d-c2141f636877)
+![image](https://github.com/user-attachments/assets/1193d3d9-bc0a-4526-a124-8a6a9ca9f38d)
+![image](https://github.com/user-attachments/assets/eeace800-8c5e-4231-a3fa-04d2c0386b22)
 
 
 
