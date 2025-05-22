@@ -13,6 +13,8 @@
 ![image](https://github.com/user-attachments/assets/51f9c95d-0b1b-4fdf-a9c9-15bfef808b43)
 ## Streamlit example
 ![image](https://github.com/user-attachments/assets/10167de9-689f-4fd7-ba64-6b774c8fcc02)
+![image](https://github.com/user-attachments/assets/0b788e4a-a86f-4aa7-8f23-fbc3e95073e5)
+
 
 
 
