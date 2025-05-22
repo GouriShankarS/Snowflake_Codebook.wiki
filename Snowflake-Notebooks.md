@@ -11,5 +11,8 @@
 ## Python variables and Jinja syntax
 ![image](https://github.com/user-attachments/assets/92aebd9b-e23d-4a8d-b867-557eb582a806)
 ![image](https://github.com/user-attachments/assets/51f9c95d-0b1b-4fdf-a9c9-15bfef808b43)
+## Streamlit example
+![image](https://github.com/user-attachments/assets/10167de9-689f-4fd7-ba64-6b774c8fcc02)
+
 
 
