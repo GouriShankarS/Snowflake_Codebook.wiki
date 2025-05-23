@@ -15,6 +15,9 @@
 ![image](https://github.com/user-attachments/assets/10167de9-689f-4fd7-ba64-6b774c8fcc02)
 ![image](https://github.com/user-attachments/assets/0b788e4a-a86f-4aa7-8f23-fbc3e95073e5)
 ![image](https://github.com/user-attachments/assets/26121a40-337b-4192-befb-54cf0306ddfd)
+## Snowflake Cortex
+![image](https://github.com/user-attachments/assets/b78bcb9d-1038-408d-9650-2322177240a9)
+
 
 
 
