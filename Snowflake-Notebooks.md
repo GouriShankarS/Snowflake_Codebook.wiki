@@ -17,6 +17,9 @@
 ![image](https://github.com/user-attachments/assets/26121a40-337b-4192-befb-54cf0306ddfd)
 ## Snowflake Cortex
 ![image](https://github.com/user-attachments/assets/b78bcb9d-1038-408d-9650-2322177240a9)
+## Execute Notebooks from SQL and Python Cells
+![image](https://github.com/user-attachments/assets/104da9ba-1fe4-4c7d-8acc-1069ebe4386a)
+![image](https://github.com/user-attachments/assets/6bfac1eb-7a79-4d4e-a916-b8b199492da5)
 
 
 
