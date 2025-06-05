@@ -215,5 +215,9 @@ CREATE OR REPLACE file format MANAGE_DB.file_formats.my_file_format
 // See properties of file format object    
 DESC file format MANAGE_DB.file_formats.my_file_format;   
 
-**Account usage**
+**Account Usage**
+![image](https://github.com/user-attachments/assets/e8f1ab93-5c3e-4994-a338-31beb9126b6c)
+
+
+
 
