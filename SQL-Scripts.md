@@ -215,5 +215,5 @@ CREATE OR REPLACE file format MANAGE_DB.file_formats.my_file_format
 // See properties of file format object    
 DESC file format MANAGE_DB.file_formats.my_file_format;   
 
-  
+**Account usage**
 
