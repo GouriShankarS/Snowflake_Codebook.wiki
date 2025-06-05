@@ -216,7 +216,10 @@ CREATE OR REPLACE file format MANAGE_DB.file_formats.my_file_format
 DESC file format MANAGE_DB.file_formats.my_file_format;   
 
 **Account Usage**
+# **Account Usage**
 ![image](https://github.com/user-attachments/assets/e8f1ab93-5c3e-4994-a338-31beb9126b6c)
+![image](https://github.com/user-attachments/assets/e175e2de-1a2a-4084-bb94-8ca1f8460f2d)
+
 
 
 
