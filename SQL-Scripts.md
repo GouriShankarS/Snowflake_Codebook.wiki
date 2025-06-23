@@ -221,6 +221,12 @@ DESC file format MANAGE_DB.file_formats.my_file_format;
 ![image](https://github.com/user-attachments/assets/790f147b-02c7-4342-8a12-0bde6147d80e)
 ![image](https://github.com/user-attachments/assets/50d1ef48-afd1-4e92-bd47-d90d281cb4a3)
 
+# **Handling Duplicates**
+Identify duplicates -  select ID, Name, City , Count(*) from test_data  
+                       group by all 
+                       having count(*) >1
+![image](https://github.com/user-attachments/assets/b49c8f86-d9ac-4aac-8a72-ae4881626589)
+
 
 
 
