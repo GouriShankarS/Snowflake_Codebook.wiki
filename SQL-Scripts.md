@@ -227,6 +227,9 @@ Identify duplicates -  select ID, Name, City , Count(*) from test_data
                        having count(*) >1
 ![image](https://github.com/user-attachments/assets/b49c8f86-d9ac-4aac-8a72-ae4881626589)
 
+# **Processing Timer **
+Wednesday, 25 June 2025
+![image](https://github.com/user-attachments/assets/40a4ea27-8696-46fc-9583-de0da890b810)
 
 
 
