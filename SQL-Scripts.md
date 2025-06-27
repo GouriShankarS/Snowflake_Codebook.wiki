@@ -234,6 +234,9 @@ Wednesday, 25 June 2025
 # **Context Functions **
 Friday, 27 June 2025
 ![image](https://github.com/user-attachments/assets/03935e74-7e4f-452e-8b4c-8f4738295b9a)
+![image](https://github.com/user-attachments/assets/6068bce8-eb51-41ce-ad38-e74d8c77330f)
+![image](https://github.com/user-attachments/assets/fab4782a-2e86-4d35-9110-f9a3f0d1eba3)
+![image](https://github.com/user-attachments/assets/cd2deee7-c839-4329-acbf-0d6e039df3be)
 
 
 
