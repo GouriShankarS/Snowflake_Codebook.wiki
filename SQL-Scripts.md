@@ -231,6 +231,9 @@ Identify duplicates -  select ID, Name, City , Count(*) from test_data
 Wednesday, 25 June 2025
 ![image](https://github.com/user-attachments/assets/40a4ea27-8696-46fc-9583-de0da890b810)
 
+# **Context Functions **
+Friday, 27 June 2025
+![image](https://github.com/user-attachments/assets/03935e74-7e4f-452e-8b4c-8f4738295b9a)
 
 
 
