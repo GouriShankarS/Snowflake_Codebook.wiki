@@ -1,5 +1,11 @@
 ## Traditional Architectures
 <img  alt="image" src="https://github.com/user-attachments/assets/bd64fec1-f403-49d3-bd82-4443a56ce2fb" />
+<img alt="image" src="https://github.com/user-attachments/assets/8f4c5e73-e41c-4bdd-9ccf-372f638882fa" />
+<img  alt="image" src="https://github.com/user-attachments/assets/016f5035-9178-47db-9ec4-ed623b3293f2" />
+<img  alt="image" src="https://github.com/user-attachments/assets/541da63d-09cb-4f3b-9462-16ae9c188748" />
+<img  alt="image" src="https://github.com/user-attachments/assets/30edd8fc-14a5-4bd4-8cb4-fe8bee7ea838" />
+
+
 
 ## Warehouses & Multi-Clustering, Auto Scaling Policy
 ![image](https://github.com/user-attachments/assets/61dbf87a-e183-4c40-9ddb-063926e1be5f)
