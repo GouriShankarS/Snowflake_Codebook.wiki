@@ -1,5 +1,5 @@
 ## Traditional Architectures
-<img width="1505" height="828" alt="image" src="https://github.com/user-attachments/assets/bd64fec1-f403-49d3-bd82-4443a56ce2fb" />
+<img  alt="image" src="https://github.com/user-attachments/assets/bd64fec1-f403-49d3-bd82-4443a56ce2fb" />
 
 ## Warehouses & Multi-Clustering, Auto Scaling Policy
 ![image](https://github.com/user-attachments/assets/61dbf87a-e183-4c40-9ddb-063926e1be5f)
