@@ -40,8 +40,3 @@
 
 ![image](https://github.com/user-attachments/assets/ecdfa0f3-613e-4b4d-8784-b15b7fe66afe)
 
-![image](https://github.com/user-attachments/assets/3fbb8c74-1c75-4d66-a30f-f6197ea10713)
-
-![image](https://github.com/user-attachments/assets/4a56b61f-42fd-4151-acb1-a152a4a54661)
-
-
