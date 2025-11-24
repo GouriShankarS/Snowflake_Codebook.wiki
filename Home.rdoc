@@ -1,259 +1,405 @@
-Below is a complete, polished 90-day interview presentation plan that you can speak to confidently in a 20–30 minute presentation, followed by Q&A.
-I’ve written this in a structure that is clear, interview-ready, and directly tailored to your context: Snowflake migration, CDAO engagement, SAS decommissioning, Power BI/Power Apps adoption, and automation improvements.
+Perfect — here is everything you need in clean, presentation-ready text that you can copy straight into PowerPoint and into your speaking notes.
 
 ⸻
 
-90-Day Data Operations Acceleration & Maturity Plan
+✅ 1. Slide-Ready PowerPoint Outline (12 Slides)
 
-For Migration to Snowflake + Power BI/Power Apps Ecosystem
-
-⸻
-
-🧭 Executive Summary (1–2 mins)
-
-The goal of the first 90 days is to stabilise, standardise, and scale the organisation’s data operations while accelerating the migration from fragmented SAS/on-prem processes to Snowflake-centric, automated, governed, modern workflows.
-
-I will focus on:
-	•	Establishing foundational standards (governance, CI/CD, DQ rules, lineage).
-	•	Delivering quick wins (initial pipeline migrations, Power BI replacements, removing fragmentation).
-	•	Building scalable patterns so teams can independently build reliable pipelines and analytics in Snowflake.
+(You can paste each bullet directly into slides)
 
 ⸻
 
-1. Key Priorities & Sequencing (What I’d Tackle First, and Why)
+Slide 1 — Title Slide
 
-(First 30 days = Stabilise; Days 31–60 = Build; Days 61–90 = Scale)
-
-📍Days 0–30: Stabilise & Baseline
-
-Why? You cannot migrate quickly without a trusted, governed foundation.
-	1.	Baseline Assessment
-	•	Inventory SAS datasets, workflows, dependencies, scripts, business rules.
-	•	Map what is on-prem, what is in SAS Viya, and what must move first based on criticality.
-	•	Identify SLA gaps, data quality issues, manual processes, and current pain points.
-	2.	Define the “Golden Path” for DataOps
-	•	Standard ingestion patterns into Snowflake (batch, micro-batch, API, file ingestion).
-	•	Standard modelling layers (e.g., RAW → STAGE → CURATED → ANALYTICS).
-	•	Define governance rules with CDAO: classification, quality rules, risk logging, approvals.
-	3.	Enable Access to Snowflake & Tooling
-	•	Ensure roles, RBACs, warehouses, DB structure, and connectivity are working.
-	•	Ensure Snowflake Notebooks + AI/ML Studio are available for analytics teams.
-	4.	Quick Wins
-	•	Start with 1–2 high-value SAS datasets and migrate via repeatable Snowflake ingestion framework.
-	•	Start decommissioning a few Tableau reports → migrate to existing Power BI model.
+Accelerating and Maturing Data Operations: 90-Day Plan
+Migration to Snowflake + Power BI / Power Apps Ecosystem
 
 ⸻
 
-📍Days 31–60: Build & Enable
-
-Why? After stabilisation, we build scalable patterns others can reuse.
-	1.	Build Scalable Pipeline Patterns
-	•	Snowflake tasks/streams for orchestration.
-	•	DBT or Snowflake native dynamic tables for transformations.
-	•	External orchestration via Prefect/Azure Data Factory (depending on stack).
-	•	Implement robust logging, alerting, and observability.
-	2.	Implement CI/CD for Data Workflows
-	•	Git repos for all SQL/DBT/Snowflake objects.
-	•	Automated PR checks (syntax validation, linting, DQ tests).
-	•	Prod promotion via automated pipelines.
-	3.	Data Governance “Fast Lane” with CDAO
-	•	Accelerate documentation/classification via templates.
-	•	Ensure all new datasets have metadata, owners, classifications, and lineage.
-	•	Record fragmentation and gaps in the Risk Register.
-	4.	Migration Workstreams Begin
-	•	Migrate SAS data → Snowflake using:
-	•	SAS Viya connectors → Snowflake
-	•	Lift-and-shift on-prem data → Stage in cloud → Load to Snowflake.
-	•	Start implementing a Power Automate-based CSV bursting solution to replace Jupyter/Python jobs.
+Slide 2 — Executive Summary
+	•	Modernise data operations as the organisation moves from SAS/on-prem to Snowflake
+	•	Establish strong foundations: governance, quality, CI/CD, standard patterns
+	•	Deliver quick wins: migrate key SAS datasets, replace Tableau, retire manual Python CSV bursting
+	•	Enable scalable analytics with Snowflake Notebooks, Cortex, and AI/ML
+	•	Enhance collaboration with CDAO, engineering, analytics, and wider business teams
 
 ⸻
 
-📍Days 61–90: Scale, Automate & Operationalise
+Slide 3 — 90-Day Plan Overview
 
-Why? Build maturity so the wider team can deliver at speed.
-	1.	Enterprise DQ & Observability Framework
-	•	Implement automated DQ checks at ingestion + transformation.
-	•	SLA monitoring dashboards in Power BI.
-	•	Data anomaly detection via Snowflake Cortex.
-	2.	AI/ML Enablement
-	•	Introduce Snowflake Notebooks for exploratory analytics.
-	•	Use Snowflake AIML Studio for forecasting/predictive modelling.
-	•	Build repeatable feature store patterns.
-	3.	Operational Handover & Training
-	•	Train all analysts/engineers in:
-	•	Snowflake modelling
-	•	DBT/Snowflake CI/CD
-	•	Power BI pipeline
-	•	Governance standards
-	•	Document all “ways of working”.
-	4.	Finalise Tableau & Python Script Decommissioning
-	•	Replace all remaining Tableau reports.
-	•	Shut down SAS-based Jupyter Python “bursting” processes.
-	•	Move entire reporting pipeline to Power BI + Power Automate.
+0–30 days: Stabilise & Baseline
+31–60 days: Build & Enable
+61–90 days: Scale & Operationalise
 
 ⸻
 
-2. Approach to Building Scalable, Reliable Data Pipelines
-
-Principles
-	•	Reusable patterns over bespoke scripts
-	•	Declarative transformations (DBT or Snowflake SQL)
-	•	Metadata-driven ingestion
-	•	Automated quality monitoring
-	•	CI/CD-first deployments
-
-Pipeline Components
-	1.	Ingestion Layer
-	•	Snowpipe or Tasks for file ingestion
-	•	Connectors from SAS Viya → Snowflake
-	•	API ingestion patterns
-	•	Metadata registry to drive schema creation/contact rules
-	2.	Transformation Layer
-	•	DBT/Snowflake dynamic tables for modelling
-	•	Standard folder structure: raw, stage, core, semantic
-	•	Incremental processing with change data capture
-	3.	Scheduling & Orchestration
-	•	Snowflake Tasks/Streams for internal orchestration
-	•	Orchestration tool (Azure Data Factory/Prefect) for external logic
-	•	Alerting via email/Slack/Teams on failures
-	4.	Observability
-	•	Logs written to an audit schema
-	•	Pipeline run tables and metadata
-	•	Dashboard of success/failure history
+Slide 4 — Days 0–30: Stabilise & Baseline
+	•	Inventory SAS datasets, pipelines, business rules, dependencies
+	•	Assess gaps in data quality, governance, automation
+	•	Define standard data ingestion & transformation patterns
+	•	Align with CDAO for classification, metadata templates, and approval process
+	•	Quick wins: migrate 1–2 high-value datasets to Snowflake; begin Tableau → Power BI migration
 
 ⸻
 
-3. Strategy for Data Quality, Observability & Incident Management
-
-Data Quality
-	•	Implement DQ rules at 3 layers:
-(1) Ingestion: Schema checks, completeness, timeliness
-(2) Transformation: Business rules, referential integrity
-(3) Consumption: KPI validation, anomaly detection
-	•	Store rule results in “DQ Audit” tables
-	•	Automated failure notifications
-
-Observability
-	•	Monitor:
-	•	pipeline runtimes
-	•	row counts
-	•	schema drift
-	•	lineage
-	•	data freshness
-	•	Use Snowflake Query History + Information Schema + Cortex for anomaly detection.
-
-Incident Management
-	•	Create a central DataOps Run Book
-	•	Define severity levels + escalation matrix
-	•	Incident tickets in Jira/ServiceNow
-	•	Root Cause Analysis for all Sev1/Sev2 issues
-	•	Post-incident action logs
+Slide 5 — Days 31–60: Build & Enable
+	•	Implement reusable ingestion framework for SAS → Snowflake
+	•	Build transformation standards (RAW → STAGE → CORE → SEMANTIC)
+	•	Introduce DBT or Snowflake-native dynamic tables
+	•	Set up CI/CD (Git branching, semantic versioning, automated tests)
+	•	Build Power Automate solution for CSV bursting to replace Python notebooks
+	•	Document fragmented data issues to the risk register
 
 ⸻
 
-4. Implementing CI/CD for Data Workflows
-
-CI/CD Design
-	•	Git repo for each domain/data product
-	•	Branching strategy → feature → develop → main
-	•	Automated checks:
-	•	SQL lint rules
-	•	DBT tests
-	•	Schema diffs
-	•	Deployment pipeline to:
-	•	create/update Snowflake objects
-	•	run DBT models
-	•	Automated semantic versioning of data models
-
-Tools
-	•	Azure DevOps / GitHub Actions
-	•	DBT Cloud or DBT Core
-	•	Snowflake Git integration
+Slide 6 — Days 61–90: Scale & Operationalise
+	•	Implement enterprise data quality rules and automated observability
+	•	Snowflake Cortex for anomaly detection & forecasting
+	•	Enable Snowflake Notebooks and AIML Studio for analytics teams
+	•	Finalise Tableau decommissioning and Power BI migration
+	•	Train teams on new standards, tooling, and ways of working
+	•	Create reusable playbooks and onboarding materials
 
 ⸻
 
-5. Governance & Metadata Management
-
-Standards to Introduce
-	•	Data product ownership model (each dataset has an owner + steward)
-	•	Data classification rules (Public, Internal, Confidential)
-	•	RBAC standards (role-based warehouses, least privilege)
-	•	Naming conventions for tables, views, schemas
-	•	Data lifecycle policies (retention, archival, purge)
-
-Metadata Tools
-	•	Snowflake tags + object comments
-	•	Alation/Collibra/DataGalaxy if available
-	•	Lineage tracking built through DBT
-	•	Business glossary owned by CDAO
-
-Key Governance Work
-	•	Work closely with CDAO to accelerate documentation, approvals, classifications
-	•	Ensure fragmentation issues are recorded in the Risk Register
-	•	Introduce a monthly governance forum
+Slide 7 — Scalable, Reliable Pipeline Architecture
+	•	Metadata-driven ingestion (Snowpipe, Tasks, Streams)
+	•	DBT or Snowflake SQL modelling patterns
+	•	Automated schema drift detection
+	•	Orchestration via Tasks or ADF/Prefect
+	•	Centralised logging, lineage, and audit tables
+	•	SLA monitoring dashboards in Power BI
 
 ⸻
 
-6. Collaboration Model
+Slide 8 — Data Quality & Observability
 
-Engineering Teams
-	•	Weekly sprint ceremonies
-	•	Shared backlog for ingestion, pipelines, tooling
-	•	Joint design reviews for new datasets
-	•	Pairing on pipeline patterns
+Data Quality Layers:
+	•	Ingestion: schema, completeness, timeliness
+	•	Transformation: business rules, referential integrity
+	•	Consumption: KPI validation, anomaly detection
 
-Analytics Teams
-	•	Co-create semantic models
-	•	Offer Snowflake/Power BI upskilling sessions
-	•	Unified data modelling standards
-
-Business Stakeholders
-	•	Monthly prioritisation meeting
-	•	Publish data product catalogue
-	•	Early demos of new dashboards/models
-
-Wider Organisation
-	•	Share patterns and playbooks
-	•	Run lunch-and-learn workshops
-	•	Promote self-service analytics with guardrails
+Observability:
+	•	Freshness, row count variance, runtime anomalies
+	•	Query performance & cost monitoring
+	•	Alerts via Teams/Email on pipeline failures
 
 ⸻
 
-7. Risks, Dependencies & Mitigations
-
-Risk	Impact	Mitigation Strategy
-Slow governance approvals (CDAO backlog)	Delays migration	Create “fast lane” templates; pre-prepare metadata; weekly CDAO sync
-SAS dependency complexity	Hard to migrate workloads	Prioritise high-value datasets; use SAS Viya connectors to speed ingestion
-Skill gaps in Snowflake/Power BI	Slows adoption	Run training bootcamps; build reusable patterns
-Data quality issues in legacy SAS	Bad data lands in Snowflake	DQ rules at ingestion; profiling before migration
-Fragmented reporting (Tableau, Python scripts)	Inefficiency, duplication	Early decommissioning plan; migrate to Power BI + Power Automate
-Lack of stakeholder alignment	Misplaced priorities	Clear RACI; monthly steering sessions
-
+Slide 9 — CI/CD for Data Workflows
+	•	Git for version control, PR reviews, linting
+	•	Automated testing: DBT tests, SQL validation
+	•	CI pipeline: test → validate → deploy to staging
+	•	CD pipeline: promote to production with approvals
+	•	Deployment automation for Snowflake objects and models
 
 ⸻
 
-How to Present This (Advice for Your Interview)
-
-Structure your 30-minute talk like this:
-	1.	Executive Summary (2 mins)
-	2.	90-Day Plan Structure (10 mins)
-	3.	Pipeline & Engineering Approach (6 mins)
-	4.	Governance, DQ, CI/CD (6 mins)
-	5.	Collaboration & Risks (4 mins)
-	6.	Closing Summary (1 min)
-
-Tone & Messaging Tips
-	•	Emphasise partnership with CDAO.
-	•	Highlight enablement of the team, not just technical migration.
-	•	Show that you can deliver quick wins AND long-term scale.
-	•	Mention the wider organisational uplift (training, adoption, knowledge sharing).
+Slide 10 — Governance & Metadata
+	•	Roles & responsibilities: data owners, stewards, producers
+	•	Data classification standards (aligned to CDAO)
+	•	Metadata capture for every new dataset: definitions, lineage, quality rules
+	•	RBAC with least-privilege access
+	•	Risk register for any fragmentation or undocumented datasets
 
 ⸻
 
-If you’d like, I can also prepare for you:
-✅ A slide-ready PowerPoint outline
-✅ A full script you can rehearse
-✅ Mock Q&A questions and ideal answers
-✅ A one-page summary to give interviewers
+Slide 11 — Collaboration Model
 
-Would you like those?
+Engineering: shared backlog, design reviews, pair programming
+Analytics: co-create semantic models; training on Snowflake + Power BI
+Business: regular prioritisation meetings; early demos
+Wider Teams: playbooks, lunch & learns, reusable templates
+
+⸻
+
+Slide 12 — Risks & Mitigation
+	•	Slow CDAO approvals → create templates & weekly sync
+	•	Complex SAS legacy dependencies → prioritised migration roadmap
+	•	Skill gaps → training bootcamps, reusable patterns
+	•	Fragmented reporting → structured decommissioning plan
+	•	Data quality issues → automated DQ rules at ingestion & transformation
+
+⸻
+
+✅ 2. Full Speaking Script (You Can Read or Rehearse)
+
+(Approx. 20–22 minutes of talk track)
+
+⸻
+
+Slide 1 — Title
+
+“Thank you. Today I’ll walk through my 90-day plan to accelerate and mature Data Operations as the organisation moves to Snowflake, Power BI, and Power Apps.”
+
+⸻
+
+Slide 2 — Executive Summary
+
+“My goal in the first 90 days is twofold:
+first, build strong foundations for governance, quality, and repeatable engineering patterns;
+second, deliver visible quick wins by migrating early datasets, removing manual processes, and standardising reporting tools.
+
+This involves deep collaboration with the CDAO function, engineering teams, analytics teams, and the wider business.”
+
+⸻
+
+Slide 3 — 90-Day Overview
+
+“I’ve structured the plan into three phases:
+Stabilise, Build, and Scale.
+This allows us to address the biggest risks first, establish a consistent operating model, and then enable the broader team to deliver faster and more reliably.”
+
+⸻
+
+Slide 4 — Days 0–30: Stabilise
+
+“The first month focuses on clarity and foundations.
+I will inventory all existing SAS datasets, pipelines, dependencies, and business rules. This gives us visibility on what can be migrated immediately versus what needs more engineering work.
+
+I’ll standardise ingestion and transformation patterns and align with CDAO on metadata and classification templates—this is critical because delays in governance can become a major bottleneck.
+
+Finally, I will deliver quick wins through early migrations to Snowflake and beginning the Tableau to Power BI consolidation.”
+
+⸻
+
+Slide 5 — Days 31–60: Build
+
+“In this phase we start building the engine.
+
+I’ll implement a reusable ingestion framework, leveraging SAS Viya connectors or on-prem extracts depending on the dataset.
+Transformations will follow a consistent layer-based architecture—RAW, STAGE, CORE, SEMANTIC.
+
+CI/CD is introduced here, along with automated testing and semantic versioning.
+We also replace the Python notebook-based CSV bursting with a Power Automate solution that uses Power BI datasets, which improves governance and maintainability.”
+
+⸻
+
+Slide 6 — Days 61–90: Scale
+
+“By the final phase we introduce more advanced capabilities.
+
+Enterprise data quality rules, observability dashboards, lineage, and anomaly detection via Snowflake Cortex become operational.
+
+Teams will start using Snowflake Notebooks and AIML Studio to build predictive models and advanced analytics.
+
+At the same time, we finalise decommissioning: Tableau reports, manual Python scripts, and SAS-based reporting processes.
+
+Training and playbooks ensure the wider organisation can adopt the new platform confidently.”
+
+⸻
+
+Slide 7 — Scalable Pipelines
+
+“All pipelines follow the same pattern:
+
+Ingestion: Snowpipe, Tasks, Streams, metadata-driven loaders
+Transformation: DBT or declarative SQL with auditable tests
+Orchestration: Snowflake-native or ADF/Prefect
+Observability: Freshness checks, schema drift alerts, runtime tracking
+Lineage: Through DBT and metadata tags
+
+This ensures scalability and reduces one-off engineering.”
+
+⸻
+
+Slide 8 — Data Quality & Observability
+
+“I apply data quality at three levels: ingestion, transformation, and consumption.
+
+DQ checks feed into audit tables and alerting mechanisms. Lineage + observability ensure we detect anomalies early.
+
+Power BI dashboards provide real-time visibility into SLAs, pipeline performance, data freshness, and quality outcomes.”
+
+⸻
+
+Slide 9 — CI/CD
+
+“This is essential for maturity.
+
+All SQL, DBT models, and Snowflake objects live in Git.
+Pull requests trigger automated checks: linting, tests, schema diffs.
+Deployments to staging and production are automated, reducing manual work and improving reliability.
+
+This encourages the team to adopt engineering best practices.”
+
+⸻
+
+Slide 10 — Governance & Metadata
+
+“I’ll introduce clear standards:
+	•	naming conventions
+	•	lineage requirements
+	•	mandatory data definitions
+	•	classification aligned with CDAO
+	•	clear ownership for each dataset
+
+I will work closely with CDAO to streamline approvals and ensure every new data product has proper documents before entering production.”
+
+⸻
+
+Slide 11 — Collaboration
+
+“My approach is highly collaborative.
+
+Engineering teams will work with me on patterns and automation.
+Analytics teams co-create semantic models and adopt Snowflake Notebooks + Power BI.
+Business stakeholders are engaged early to validate KPIs and prioritise work.
+And I’ll support the wider organisation through playbooks, workshops, and best practice sharing.”
+
+⸻
+
+Slide 12 — Risks
+
+“There are risks around governance delays, SAS complexity, skill gaps, and data fragmentation.
+I mitigate these with templates, training, early mapping of dependencies, and a dedicated risk register to track fragmentation.
+
+The end result is a scalable, governed, cloud-native DataOps foundation that accelerates the organisation’s transformation.”
+
+⸻
+
+✅ 3. Interview Q&A Bank (15 High-Value Questions & Model Answers)
+
+⸻
+
+Q1: How would you accelerate the migration away from SAS?
+
+A: Start with a detailed inventory, prioritise high-value datasets, use SAS ViyaSnowflake connectors where possible, and establish a repeatable ingestion pipeline. Bring in business SMEs early to validate outputs and avoid rework.
+
+⸻
+
+Q2: How do you ensure data quality when onboarding legacy data?
+
+A: Perform profiling before migration, define DQ rules with data owners, validate results during migration, and implement automated checks post-migration.
+
+⸻
+
+Q3: What is your approach to technical debt in migration?
+
+A: Log all fragmentation and undocumented logic in the risk register, apply prioritisation scoring (impact, complexity), and fix during transformation rather than copying technical debt into Snowflake.
+
+⸻
+
+Q4: How do you collaborate with CDAO?
+
+A: Weekly checkpoints, template-driven documentation, align classification rules, and pre-populate metadata to reduce approval time.
+
+⸻
+
+Q5: Why Snowflake for this transformation?
+
+A: Scalability, native support for SQL/ML, notebooks, Cortex AI, secure data sharing, and separation of storage/compute.
+
+⸻
+
+Q6: How would you manage table naming conventions?
+
+A: Define standards early, enforce via CI/CD linting and code reviews, and publish naming conventions in the team playbook.
+
+⸻
+
+Q7: What’s your philosophy for CI/CD?
+
+A: Everything must be versioned, tested, reviewed, and deployed automatically. Environments must be consistent and immutable.
+
+⸻
+
+Q8: How would you drive adoption of Power BI?
+
+A: Provide semantic models, standard data marts, DAX patterns, training, best-practice templates, and migrate Tableau reports with improved UX.
+
+⸻
+
+Q9: How do you ensure cost efficiency in Snowflake?
+
+A: Apply warehouse sizing policies, auto-suspend, monitor heavy queries, implement resource monitors, and optimise storage with clustering and partitioning when needed.
+
+⸻
+
+Q10: How would you deal with poor data quality from source systems?
+
+A: Detect early, record in risk register, apply DQ rules, provide dashboards to business owners, and push remediation back to source teams.
+
+⸻
+
+Q11: What’s your incident management approach?
+
+A: Triage → root cause → fix → prevent → document. Maintain SLAs and escalation paths.
+
+⸻
+
+Q12: How do you engage business stakeholders?
+
+A: Regular prioritisation meetings, prototypes for feedback, transparent communication, KPI validation sessions.
+
+⸻
+
+Q13: How do you ensure scalable pipeline designs?
+
+A: Reusable frameworks, metadata-driven logic, declarative transformations, CI/CD, and clear environment boundaries.
+
+⸻
+
+Q14: What’s your approach to decommissioning old tools?
+
+A: Identify dependencies, migrate replacements, run parallel testing, communicate cutover dates, and remove access after sign-off.
+
+⸻
+
+Q15: How do you keep the team motivated during change?
+
+A: Share early wins, involve them in decisions, provide training, celebrate progress, and connect their work to the bigger picture.
+
+⸻
+
+✅ 4. One-Page Summary (Copy/Paste to PDF or Email)
+
+⸻
+
+90-Day DataOps Acceleration Plan — Summary
+
+Goal: Establish a modern DataOps capability on Snowflake and Power BI by improving reliability, governance, automation, and analytics maturity.
+
+⸻
+
+Phase 1: Days 0–30 — Stabilise
+	•	Inventory SAS datasets and pipelines
+	•	Assess gaps in governance, quality, automation
+	•	Define ingestion and modelling standards
+	•	Align with CDAO on metadata, classification, approvals
+	•	Quick wins: migrate first datasets; begin Tableau → Power BI transition
+
+⸻
+
+Phase 2: Days 31–60 — Build
+	•	Implement reusable SAS → Snowflake ingestion framework
+	•	Standard modelling layers: RAW → STAGE → CORE → SEMANTIC
+	•	Introduce CI/CD with automated tests
+	•	Replace Python CSV bursting with Power Automate
+	•	Record fragmentation issues in risk register
+
+⸻
+
+Phase 3: Days 61–90 — Scale
+	•	Implement enterprise DQ and observability platform
+	•	Leverage Snowflake Cortex, Notebooks & AIML Studio
+	•	Decommission Tableau and legacy Python processes
+	•	Deliver team training & DataOps playbooks
+
+⸻
+
+Outcomes
+	•	Consistent, governed, scalable data pipelines
+	•	Faster and more reliable releases via CI/CD
+	•	Higher data quality and transparency
+	•	Replacement of fragmented tools with enterprise standards
+	•	Empowered engineering & analytics teams using Snowflake AI/ML
+
+⸻
+
+If you want, I can also prepare:
+
+✅ A visual slide design suggestion
+✅ A 30-second elevator pitch
+✅ A short “closing statement” for your interview
+
+Would you like those too?
