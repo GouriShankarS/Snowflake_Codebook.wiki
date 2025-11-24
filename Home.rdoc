@@ -1,1 +1,101 @@
-A
+Below is a crisp, interview-ready answer specifically for Question 1 only (“Key priorities and sequencing — what would you tackle first and why?”), tailored tightly to your context: SAS → Snowflake, CDAO governance, Power BI migration, and decommissioning legacy processes.
+
+You can use this as a spoken answer, or adapt it into your presentation slide.
+
+⸻
+
+✅ Interview-Ready Answer: Key Priorities & Sequencing (What I’d Tackle First and Why)
+
+When joining a team that is migrating from fragmented SAS/on-premise workflows to Snowflake and Power BI, my first priority is to stabilise the foundations, because without strong governance, quality checks, and clear migration patterns, the entire transformation becomes slow, risky, and inconsistent.
+
+I would structure the work into three clear priority areas, which also form the sequencing for the first 90 days.
+
+⸻
+
+Priority 1 — Establish the Foundations (First 4–5 Weeks)
+
+Why first?
+Because migration without standards leads to inconsistent datasets, rework, governance delays, and poor trust in the new platform.
+
+What I tackle first:
+
+1.1 Understand & map the existing SAS landscape
+	•	Catalogue all SAS datasets, pipelines, schedules, and dependencies.
+	•	Identify which datasets sit in SAS Viya vs on-prem.
+	•	Document business rules buried in SAS code.
+	•	Capture all fragmentation and inconsistencies into a risk register.
+
+1.2 Align with CDAO on governance & metadata
+	•	Agree on classification standards, documentation templates, and “fast lane” process for approvals.
+	•	Define clear owners/stewards for each incoming dataset.
+	•	Ensure every dataset entering Snowflake has metadata, lineage, and data definitions.
+
+1.3 Define the Snowflake “golden path”
+	•	Standardised ingestion patterns (SAS → Snowflake via Viya or file ingestion).
+	•	Layered transformation model (RAW → STAGE → CORE → SEMANTIC).
+	•	RBAC, tags, naming conventions, and warehouse policies.
+	•	Standards for analytical products using Snowflake Notebooks and AIML Studio.
+
+⸻
+
+Priority 2 — Deliver Quick Wins & Remove Fragmentation (Weeks 5–9)
+
+Why second?
+Because early visible progress increases trust, demonstrates value, and reduces operational risk while the bigger migration continues.
+
+What I tackle next:
+
+2.1 Migrate a small number of high-value SAS datasets to Snowflake
+	•	Choose datasets that are frequently used, stable, and high impact.
+	•	Use them to validate ingestion patterns, governance flow, and DQ rules.
+
+2.2 Improve data quality and observability
+	•	Implement quality checks at ingestion and transformation.
+	•	Create Snowflake audit tables + freshness monitoring.
+	•	Set up alerts for failures and schema drift.
+
+2.3 Start decommissioning legacy tools
+	•	Begin replacing Tableau with existing Power BI models.
+	•	Prototype Power Automate “CSV bursting” to replace Python/Jupyter batch jobs.
+	•	Remove duplicated reporting across SAS, Tableau, and Jupyter.
+
+⸻
+
+Priority 3 — Build Scalable, Repeatable DataOps (Weeks 9–12)
+
+Why third?
+Because once the foundations and quick wins are in place, the focus shifts to automation, reliability, and preparing the team to operate confidently at scale.
+
+What I tackle last in the 90-day sequence:
+
+3.1 Introduce CI/CD for Snowflake & Power BI datasets
+	•	Git-based version control for SQL, DBT models, and documentation.
+	•	Automated PR checks: schema diffs, linting, and tests.
+	•	Automated deployments to DEV → TEST → PROD environments.
+
+3.2 Standardise how data products are delivered
+	•	Reusable Snowflake ingestion templates.
+	•	DBT transformation patterns.
+	•	Documentation enforced through CI/CD.
+	•	Playbooks for analysts on using Snowflake Notebooks, AI/ML Studio, and Cortex.
+
+3.3 Upskill, support, and embed new ways of working
+	•	Provide hands-on training for engineers and analysts.
+	•	Pair with team members on migration tasks.
+	•	Create “quick reference guides” and internal documentation.
+	•	Share learnings with wider departments so they can also adopt Snowflake and Power BI.
+
+⸻
+
+🎯 Summary (30-second wrap-up)
+
+“So the sequencing is deliberate and structured:
+first, establish a stable foundation with governance, patterns, and a clear SAS migration map;
+second, deliver early value through quick migrations and removal of fragmentation;
+third, build automation, quality frameworks, and CI/CD so the team can scale sustainably.
+
+This approach reduces risk, accelerates migration, and ensures the wider organisation can confidently adopt Snowflake, Power BI, and modern DataOps practices.”
+
+⸻
+
+If you want, I can also write Slides 2–12 directly tailored to your 90-day plan for your presentation, or we can refine this answer into a verbally perfect 1–2 minute explanation.
