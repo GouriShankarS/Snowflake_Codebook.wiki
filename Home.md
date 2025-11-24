@@ -1,99 +1,32 @@
-Here's a **simple and respectful Couples Fight Resolution Template** you can use to address issues calmly, express your needs, and work toward a solution together. This template is structured to avoid blame, focus on emotions and needs, and guide both people toward understanding and resolution.
+<p style="margin: 0.0px 0.0px 16.0px 0.0px; font: 32.0px Arial; -webkit-text-stroke: #000000"><span style="font-family: 'Arial-BoldMT'; font-weight: bold; font-style: normal; font-size: 32.00px; font-kerning: none">Snowflake Migration &amp; Modern Analytics: First 90 Days</span></p>
+<p style="margin: 0.0px 0.0px 16.0px 0.0px; font: 30.0px Arial; -webkit-text-stroke: #000000"><span style="font-family: 'Arial-BoldMT'; font-weight: bold; font-style: normal; font-size: 30.00px; font-kerning: none">1. Introduction &amp; Context</span></p>
+<p style="margin: 0.0px 0.0px 16.0px 0.0px; font: 25.0px Arial; -webkit-text-stroke: #000000"><span style="font-family: 'Arial-BoldMT'; font-weight: bold; font-style: normal; font-size: 25.00px; font-kerning: none">The Challenge</span></p>
+<ul style="list-style-type: disc">
+<li style="margin: 0.0px 0.0px 0.0px 0.0px; font: 21.0px Arial; -webkit-text-stroke: #000000"><span style="font-family: 'Arial-BoldMT'; font-weight: bold; font-style: normal; font-size: 21.00px; font-kerning: none">Current State:</span><span style="font-family: 'Arial'; font-weight: normal; font-style: normal; font-size: 21.00px; font-kerning: none"> Core data assets are fragmented on the legacy SAS non-cloud platform.</span></li>
+<li style="margin: 0.0px 0.0px 0.0px 0.0px; font: 21.0px Arial; -webkit-text-stroke: #000000"><span style="font-family: 'Arial-BoldMT'; font-weight: bold; font-style: normal; font-size: 21.00px; font-kerning: none">The Barrier:</span><span style="font-family: 'Arial'; font-weight: normal; font-style: normal; font-size: 21.00px; font-kerning: none"> Limited scalability, complex data extraction, and inability to leverage modern AI/ML capabilities.</span></li>
+</ul>
+<p style="margin: 0.0px 0.0px 16.0px 0.0px; font: 25.0px Arial; -webkit-text-stroke: #000000"><span style="font-family: 'Arial-BoldMT'; font-weight: bold; font-style: normal; font-size: 25.00px; font-kerning: none">The Opportunity (12-Month Vision)</span></p>
+<ul style="list-style-type: disc">
+<li style="margin: 0.0px 0.0px 0.0px 0.0px; font: 21.0px Arial; -webkit-text-stroke: #000000"><span style="font-family: 'Arial'; font-weight: normal; font-style: normal; font-size: 21.00px; font-kerning: none">Establish a </span><span style="font-family: 'Arial-BoldMT'; font-weight: bold; font-style: normal; font-size: 21.00px; font-kerning: none">centralized, governed data ecosystem</span><span style="font-family: 'Arial'; font-weight: normal; font-style: normal; font-size: 21.00px; font-kerning: none"> in Snowflake.</span></li>
+<li style="margin: 0.0px 0.0px 0.0px 0.0px; font: 21.0px Arial; -webkit-text-stroke: #000000"><span style="font-family: 'Arial'; font-weight: normal; font-style: normal; font-size: 21.00px; font-kerning: none">Enable </span><span style="font-family: 'Arial-BoldMT'; font-weight: bold; font-style: normal; font-size: 21.00px; font-kerning: none">advanced analytics and ML/AI workloads</span><span style="font-family: 'Arial'; font-weight: normal; font-style: normal; font-size: 21.00px; font-kerning: none"> (Snowflake Notebooks, AI/ML Studio, Cortex).</span></li>
+<li style="margin: 0.0px 0.0px 0.0px 0.0px; font: 21.0px Arial; -webkit-text-stroke: #000000"><span style="font-family: 'Arial'; font-weight: normal; font-style: normal; font-size: 21.00px; font-kerning: none">Transform data consumption from "extraction" to </span><span style="font-family: 'Arial-BoldMT'; font-weight: bold; font-style: normal; font-size: 21.00px; font-kerning: none">"real-time insight generation."</span></li>
+</ul>
+<p style="margin: 0.0px 0.0px 15.0px 0.0px; font: 30.0px Arial; -webkit-text-stroke: #000000"><span style="font-family: 'Arial-BoldMT'; font-weight: bold; font-style: normal; font-size: 30.00px; font-kerning: none">2. Phase 1: Discovery &amp; Foundation (Days 1-30)</span></p>
+<p style="margin: 0.0px 0.0px 16.0px 0.0px; font: 21.0px Arial; -webkit-text-stroke: #000000"><span style="font-family: 'Arial-BoldMT'; font-weight: bold; font-style: normal; font-size: 21.00px; font-kerning: none">Goal: Understand the current state, establish governance relationships, and secure the path for data migration.</span></p>
+<p style="margin: 0.0px 0.0px 16.0px 0.0px; font: 25.0px Arial; -webkit-text-stroke: #000000"><span style="font-family: 'Arial-BoldMT'; font-weight: bold; font-style: normal; font-size: 25.00px; font-kerning: none">Key Activities</span></p>
 
----
+Area | Action | Deliverable
+-- | -- | --
+Current Platform Deep Dive | Map out critical SAS datasets, usage patterns, and dependencies. | SAS Data Asset Inventory & Dependency Map
+Cloud Environment Setup | Secure all necessary access for Snowflake, SAS Viya, and relevant network paths. | Full Role & Access Provisioning
+Governance Engagement | Initiate engagement with the CDaO team. Align on documentation, classification, and loading processes for new data. | CDaO Collaboration Framework established
+Quick Win Identification | Identify one small, non-critical core data set (The "Pilot Dataset") for a Phase 2 Proof of Concept (PoC). | Pilot Dataset Selected
 
-## 📝 **Couples Fight Resolution Template**
 
-### 1. **Set the stage**
-
-Agree to talk when you're both calm. Use a gentle tone and a private space.
-
----
-
-### 2. **Issue Identification**
-
-**I feel:**
-
-> *(Describe your feelings using "I" statements)*
-> E.g., "I feel hurt and ignored when..."
-
-**Because:**
-
-> *(Describe the behavior or situation without blame)*
-> E.g., "...because I felt like you dismissed what I was saying during our conversation yesterday."
-
----
-
-### 3. **Acknowledgement & Empathy**
-
-*(By the partner hearing the concern)*
-
-**I hear you saying:**
-
-> *(Paraphrase what your partner said)*
-> E.g., "You felt dismissed during our conversation yesterday and it hurt you."
-
-**I understand that this made you feel:**
-
-> *(Name the emotion)*
-> E.g., "You felt hurt and disrespected."
-
----
-
-### 4. **Reflection (Both Partners)**
-
-* What was I feeling at the time?
-* What need of mine was not being met?
-* Was there a misunderstanding or assumption?
-
----
-
-### 5. **Apology & Accountability**
-
-**I'm sorry for:**
-
-> *(Own your part without making excuses)*
-> E.g., "I'm sorry I raised my voice and interrupted you. That wasn’t fair."
-
----
-
-### 6. **Request & Solution Discussion**
-
-**What I need going forward is:**
-
-> *(State a clear, respectful request)*
-> E.g., "I need to feel heard without being interrupted."
-
-**Can we agree to:**
-
-> *(Collaborate on a specific solution)*
-> E.g., "When we talk about serious things, can we take turns speaking and not interrupt?"
-
----
-
-### 7. **Mutual Commitment**
-
-**We agree to:**
-
-> *(Summarize your shared plan)*
-> E.g., “We’ll pause when things get heated and revisit the conversation when we’re both calm.”
-
----
-
-### 8. **Check-In & Reconnection**
-
-* Do we both feel understood?
-* Is there anything else on your heart?
-* End with a gesture of reconnection (hug, hand-hold, kind word).
-
----
-
-## 💡 Bonus Tips
-
-* Use calm tones and body language.
-* No interrupting, blaming, or name-calling.
-* Take a break if emotions escalate.
-
----
-
-Let me know if you want a version tailored to a specific issue (e.g., jealousy, communication, trust, parenting).
+<p style="margin: 0.0px 0.0px 15.0px 0.0px; font: 30.0px Arial; -webkit-text-stroke: #000000"><span style="font-family: 'Arial-BoldMT'; font-weight: bold; font-style: normal; font-size: 30.00px; font-kerning: none">6. Conclusion: A Phased Approach to Transformation</span></p>
+<ul style="list-style-type: disc">
+<li style="margin: 0.0px 0.0px 0.0px 0.0px; font: 21.0px Arial; -webkit-text-stroke: #000000"><span style="font-family: 'Arial-BoldMT'; font-weight: bold; font-style: normal; font-size: 21.00px; font-kerning: none">Focus on Velocity:</span><span style="font-family: 'Arial'; font-weight: normal; font-style: normal; font-size: 21.00px; font-kerning: none"> We are moving quickly from discovery to delivery.</span></li>
+<li style="margin: 0.0px 0.0px 0.0px 0.0px; font: 21.0px Arial; -webkit-text-stroke: #000000"><span style="font-family: 'Arial-BoldMT'; font-weight: bold; font-style: normal; font-size: 21.00px; font-kerning: none">Focus on Governance:</span><span style="font-family: 'Arial'; font-weight: normal; font-style: normal; font-size: 21.00px; font-kerning: none"> Integrating with CDaO ensures security and long-term data health.</span></li>
+<li style="margin: 0.0px 0.0px 0.0px 0.0px; font: 21.0px Arial; -webkit-text-stroke: #000000"><span style="font-family: 'Arial-BoldMT'; font-weight: bold; font-style: normal; font-size: 21.00px; font-kerning: none">Focus on Value:</span><span style="font-family: 'Arial'; font-weight: normal; font-style: normal; font-size: 21.00px; font-kerning: none"> The ultimate goal is to enable next-generation insights using Snowflake's powerful analytical features.</span></li>
+</ul>
+<br class="Apple-interchange-newline">
