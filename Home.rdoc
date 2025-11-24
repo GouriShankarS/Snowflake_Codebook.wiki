@@ -1,0 +1,87 @@
+Snowflake Migration & Modern Analytics: First 90 Days
+1. Introduction & Context
+The Challenge
+Current State: Core data assets are fragmented on the legacy SAS non-cloud platform.
+The Barrier: Limited scalability, complex data extraction, and inability to leverage modern AI/ML capabilities.
+The Opportunity (12-Month Vision)
+Establish a centralized, governed data ecosystem in Snowflake.
+Enable advanced analytics and ML/AI workloads (Snowflake Notebooks, AI/ML Studio, Cortex).
+Transform data consumption from "extraction" to "real-time insight generation."
+2. Phase 1: Discovery & Foundation (Days 1-30)
+Goal: Understand the current state, establish governance relationships, and secure the path for data migration.
+Key Activities
+Area
+Action
+Deliverable
+Current Platform Deep Dive
+Map out critical SAS datasets, usage patterns, and dependencies.
+SAS Data Asset Inventory & Dependency Map
+Cloud Environment Setup
+Secure all necessary access for Snowflake, SAS Viya, and relevant network paths.
+Full Role & Access Provisioning
+Governance Engagement
+Initiate engagement with the CDaO team. Align on documentation, classification, and loading processes for new data.
+CDaO Collaboration Framework established
+Quick Win Identification
+Identify one small, non-critical core data set (The "Pilot Dataset") for a Phase 2 Proof of Concept (PoC).
+Pilot Dataset Selected
+
+3. Phase 2: Execution & Migration Foundation (Days 31-60)
+Goal: Execute the first data migration PoC, establish repeatable pipelines, and formalize risk management.
+Key Activities
+Area
+Action
+Deliverable
+Pilot Data Migration
+Execute the migration of the Pilot Dataset using the chosen method (SAS Viya or direct on-prem transfer).
+Pilot Dataset Successfully Loaded into Snowflake
+Data Governance Action
+Work with CDaO to formally define and classify the Pilot Dataset within the "doc community" process.
+First Data Set Fully Classified & Documented
+Risk & Data Quality
+Identify and document any initial instances of data fragmentation, data drift, or quality issues observed during the PoC.
+Initial Risk Register Entry for Data Fragmentation
+Pipeline Scaffolding
+Establish the base template for the ELT/ETL pipelines that will handle the full migration later (focus on scalability and reproducibility).
+Reusable Snowflake Data Loading Script/Process
+
+4. Phase 3: Value Realization & Expansion (Days 61-90)
+Goal: Demonstrate the new cloud capability, initiate team upskilling, and finalize the comprehensive migration roadmap.
+Key Activities
+Area
+Action
+Deliverable
+Capability Demonstration
+Use the migrated data to run a sample analytical workload in a Snowflake Notebook. Show the speed and flexibility vs. SAS.
+"Time-to-Insight" Comparison Report
+AI/ML PoC Initiation
+Identify a simple, high-impact use case (e.g., basic time-series analysis or anomaly detection) for a Cortex/AI/ML Studio PoC.
+Basic Cortex/AI Use Case Defined and Started
+Team Enablement
+Conduct the first internal knowledge-transfer sessions for the team on basic Snowflake SQL, architecture, and tool usage.
+"Snowflake Fundamentals" Training Delivered
+Future Planning
+Draft the detailed roadmap for migrating all remaining core SAS datasets over the next nine months.
+Full SAS-to-Snowflake Migration Roadmap
+
+5. 12-Month Vision: Beyond 90 Days
+Timeframe
+Focus Area
+Key Achievements
+Months 4-6
+Core Migration & Industrialization
+Complete migration of 70% of high-priority core SAS datasets. Industrialize and automate the Snowflake ELT/ETL pipelines.
+Months 7-9
+Advanced Capability Implementation
+Deploy a production-grade forecasting model using Snowflake AI/ML Studio. Leverage Cortex for advanced text or data feature generation. Implement robust data quality monitoring.
+Months 10-12
+Full Handover & Optimization
+Complete 100% core data migration. Fully embed analytical workflows within Snowflake Notebooks. Finalize team upskilling and transition ownership to the permanent team.
+Overall Success
+Data Governance
+Full adherence to data governance policies, with all new data classified and documented within the CDaO framework. Risk Register closed out.
+
+6. Conclusion: A Phased Approach to Transformation
+Focus on Velocity: We are moving quickly from discovery to delivery.
+Focus on Governance: Integrating with CDaO ensures security and long-term data health.
+Focus on Value: The ultimate goal is to enable next-generation insights using Snowflake's powerful analytical features.
