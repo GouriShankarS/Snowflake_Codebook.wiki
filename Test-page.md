@@ -115,3 +115,38 @@ MINX (
 )
 
 —-
+
+Closest Nuffield Provider Distance (Miles) =
+VAR MemberLat = Members[Latitude]
+VAR MemberLon = Members[Longitude]
+
+VAR FilteredProviders =
+    FILTER (
+        Providers,
+        CONTAINSSTRING ( Providers[ProviderName], "Nuffield" )
+    )
+
+RETURN
+IF (
+    COUNTROWS ( FilteredProviders ) = 0,
+    BLANK (),
+    MINX (
+        FilteredProviders,
+        VAR Lat1 = RADIANS ( MemberLat )
+        VAR Lon1 = RADIANS ( MemberLon )
+        VAR Lat2 = RADIANS ( Providers[Latitude] )
+        VAR Lon2 = RADIANS ( Providers[Longitude] )
+
+        VAR dLat = Lat2 - Lat1
+        VAR dLon = Lon2 - Lon1
+
+        VAR a =
+            SIN ( dLat / 2 ) * SIN ( dLat / 2 ) +
+            COS ( Lat1 ) * COS ( Lat2 ) *
+            SIN ( dLon / 2 ) * SIN ( dLon / 2 )
+
+        VAR c = 2 * ASIN ( SQRT ( a ) )
+        RETURN 3959 * c
+    )
+)
+
