@@ -52,3 +52,66 @@ VAR ClosestProvider =
 RETURN
 MAXX(ClosestProvider, Providers[ProviderName])
 
+
+————
+
+Closest Provider Name =
+VAR MemberLat = Members[Latitude]
+VAR MemberLon = Members[Longitude]
+
+VAR ClosestProvider =
+    TOPN (
+        1,
+        ADDCOLUMNS (
+            Providers,
+            "Distance",
+            VAR Lat1 = RADIANS ( MemberLat )
+            VAR Lon1 = RADIANS ( MemberLon )
+            VAR Lat2 = RADIANS ( Providers[Latitude] )
+            VAR Lon2 = RADIANS ( Providers[Longitude] )
+
+            VAR dLat = Lat2 - Lat1
+            VAR dLon = Lon2 - Lon1
+
+            VAR a =
+                SIN ( dLat / 2 ) * SIN ( dLat / 2 ) +
+                COS ( Lat1 ) * COS ( Lat2 ) *
+                SIN ( dLon / 2 ) * SIN ( dLon / 2 )
+
+            VAR c = 2 * ASIN ( SQRT ( a ) )
+            RETURN 3959 * c   -- distance in MILES
+        ),
+        [Distance],
+        ASC
+    )
+
+RETURN
+MAXX ( ClosestProvider, Providers[ProviderName] )
+
+———-
+
+Closest Provider Distance (Miles) =
+VAR MemberLat = Members[Latitude]
+VAR MemberLon = Members[Longitude]
+
+RETURN
+MINX (
+    Providers,
+    VAR Lat1 = RADIANS ( MemberLat )
+    VAR Lon1 = RADIANS ( MemberLon )
+    VAR Lat2 = RADIANS ( Providers[Latitude] )
+    VAR Lon2 = RADIANS ( Providers[Longitude] )
+
+    VAR dLat = Lat2 - Lat1
+    VAR dLon = Lon2 - Lon1
+
+    VAR a =
+        SIN ( dLat / 2 ) * SIN ( dLat / 2 ) +
+        COS ( Lat1 ) * COS ( Lat2 ) *
+        SIN ( dLon / 2 ) * SIN ( dLon / 2 )
+
+    VAR c = 2 * ASIN ( SQRT ( a ) )
+    RETURN 3959 * c
+)
+
+—-
