@@ -238,7 +238,9 @@ Friday, 27 June 2025
 ![image](https://github.com/user-attachments/assets/fab4782a-2e86-4d35-9110-f9a3f0d1eba3)
 ![image](https://github.com/user-attachments/assets/cd2deee7-c839-4329-acbf-0d6e039df3be)
 
+# **Greatest and Least function **
 
+![image](https://github.com/user-attachments/assets/cee1d1d0-a429-4b14-a784-3c429f8bdb20)
 
 
 
