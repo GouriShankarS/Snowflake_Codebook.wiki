@@ -1,1 +1,124 @@
-G
+Good question—this is exactly where you can stand out. Simply printing tables won’t impress senior stakeholders. You want clear, visual signals of risk and loss.
+
+Here are 3 strong ways to visualise this in your Snowflake Notebook (Python), plus how to explain each one.
+
+⸻
+
+1. Scatter Plot (Best Overall Visual)
+
+This is the most powerful single chart.
+
+import matplotlib.pyplot as plt
+plt.scatter(df["loss_ratio"], df["margin_gbp"])
+# Add thresholds
+plt.axhline(0)  # zero margin line
+plt.axvline(0.8)  # high loss ratio threshold
+plt.xlabel("Loss Ratio")
+plt.ylabel("Margin (£)")
+plt.title("Policy Risk vs Profitability")
+plt.show()
+
+⸻
+
+How to explain this in the interview
+
+“This chart clearly shows four groups:
+
+* Top-left: profitable and low risk (ideal customers)
+* Bottom-left: loss-making but low claims → pricing issue
+* Top-right: profitable but risky → volatile
+* Bottom-right: high risk and loss-making → immediate concern”
+
+👉 This is executive-level storytelling
+
+⸻
+
+2. Highlight Problem Policies (Color Coding)
+
+import numpy as np
+df["risk_flag"] = np.where(
+    (df["margin_gbp"] < 0) | (df["loss_ratio"] > 0.8),
+    "At Risk",
+    "Healthy"
+)
+colors = df["risk_flag"].map({"At Risk": "red", "Healthy": "green"})
+plt.scatter(df["loss_ratio"], df["margin_gbp"], c=colors)
+plt.axhline(0)
+plt.axvline(0.8)
+plt.xlabel("Loss Ratio")
+plt.ylabel("Margin (£)")
+plt.title("Risk Segmentation of Policies")
+plt.show()
+
+⸻
+
+What to say
+
+“Red points highlight policies that are either loss-making or high risk. These are the ones we should prioritise for intervention.”
+
+⸻
+
+3. Simple Bar Chart (Exec-Friendly Summary)
+
+summary = {
+    "Loss Making": len(loss_making),
+    "High Risk": len(high_risk),
+    "Total Policies": len(df)
+}
+plt.bar(summary.keys(), summary.values())
+plt.title("Portfolio Risk Overview")
+plt.show()
+
+⸻
+
+What to say
+
+“This gives a quick sense of scale—how much of the portfolio requires attention.”
+
+⸻
+
+4. Optional: Table with Context (Good Supporting Slide)
+
+loss_making[[
+    "policy_id",
+    "segment",
+    "distribution_channel",
+    "product_type",
+    "margin_gbp",
+    "loss_ratio"
+]]
+
+⸻
+
+What to say
+
+“We can drill into specific policies to understand whether the issue is pricing, claims, or channel mix.”
+
+⸻
+
+What I Recommend You Use in Your Presentation
+
+If you only pick one visual, use:
+
+👉 Scatter plot with thresholds + explanation
+
+Because it:
+
+* Shows risk + profitability together
+* Tells a clear story
+* Looks analytical but simple
+
+⸻
+
+Pro Tip (This will impress them)
+
+Say this:
+
+“Rather than just listing loss-making policies, I visualised the portfolio to distinguish between pricing issues, high-risk exposure, and genuinely strong business. This helps prioritise action rather than treating all problems the same.”
+
+⸻
+
+If you want, I can:
+
+* Help you turn this into a slide-ready chart
+* Or add labels (segment/channel) to make it even more insightful
