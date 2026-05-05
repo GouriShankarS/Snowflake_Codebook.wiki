@@ -1,1 +1,30 @@
-ul
+import matplotlib.pyplot as plt
+import numpy as np
+
+corr = df[[
+    "margin_gbp",
+    "loss_ratio",
+    "digital_engagement_score",
+    "account_manager_touchpoints",
+    "renewed_flag"
+]].corr()
+
+fig, ax = plt.subplots()
+
+cax = ax.imshow(corr.values)
+
+# Axis labels
+ax.set_xticks(range(len(corr.columns)))
+ax.set_yticks(range(len(corr.columns)))
+
+ax.set_xticklabels(corr.columns, rotation=45, ha="right")
+ax.set_yticklabels(corr.columns)
+
+# Add correlation values inside cells
+for i in range(len(corr.columns)):
+    for j in range(len(corr.columns)):
+        ax.text(j, i, round(corr.values[i, j], 2),
+                ha="center", va="center")
+
+plt.title("Correlation Between Key Variables")
+plt.show()
