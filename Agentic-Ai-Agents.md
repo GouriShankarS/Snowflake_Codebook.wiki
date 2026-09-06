@@ -1,3 +1,35 @@
+![alt](url) 
+<img width="1664" height="928" alt="1788725414" src="https://github.com/user-attachments/assets/d65e6284-68bd-45bb-bb55-cb026436e104" />
+<img width="1664" height="928" alt="1788724980" src="https://github.com/user-attachments/assets/b84343aa-56ac-4a13-b0c3-8b0b995dc255" />
+<img width="1664" height="928" alt="1788724985" src="https://github.com/user-attachments/assets/02b24649-9634-4c96-9dbc-3ff10a4073c0" />
+<img width="1664" height="928" alt="1788724991" src="https://github.com/user-attachments/assets/1ab3017f-4a6c-48ef-a8c5-8a3336b175e4" />
+<img width="1664" height="928" alt="1788725010" src="https://github.com/user-attachments/assets/b32be960-d8c9-4719-ad61-5f029ea16782" />
+<img width="1664" height="928" alt="1788725015" src="https://github.com/user-attachments/assets/c3467c96-66f8-463e-9d3c-076bf4c01f09" />
+<img width="1664" height="928" alt="1788725154" src="https://github.com/user-attachments/assets/4e2f584d-b474-4b33-8c40-b9e9c3888d73" />
+<img width="1664" height="928" alt="1788725160" src="https://github.com/user-attachments/assets/b099be8f-b942-4160-b054-531e272a5fdf" />
+<img width="1664" height="928" alt="1788725166" src="https://github.com/user-attachments/assets/9be65d5d-f594-4047-bc51-857f5286f19b" />
+<img width="1664" height="928" alt="1788725186" src="https://github.com/user-attachments/assets/4ab1cb11-6fea-4306-9e9d-538daf15d109" />
+<img width="1664" height="928" alt="1788725191" src="https://github.com/user-attachments/assets/f5ceff61-de22-4906-bf79-91b0c9649ca1" />
+<img width="1664" height="928" alt="1788725196" src="https://github.com/user-attachments/assets/61bd115b-6199-46c7-b1bb-26e94ca4d2c3" />
+<img width="1664" height="928" alt="1788725217" src="https://github.com/user-attachments/assets/d6bd4046-0047-4dd6-b778-1872693e61d1" />
+<img width="1664" height="928" alt="1788725223" src="https://github.com/user-attachments/assets/3ffc5e05-93e6-40c9-8354-b8c9f82f76c4" />
+<img width="1664" height="928" alt="1788725229" src="https://github.com/user-attachments/assets/261a7d8f-64bc-41cc-acf0-821ea7ebb66b" />
+<img width="1664" height="928" alt="1788725246" src="https://github.com/user-attachments/assets/c6df22c1-689e-4550-b33e-2903f3aad275" />
+<img width="1664" height="928" alt="1788725251" src="https://github.com/user-attachments/assets/bc35b10b-33ae-4b81-a468-f3352d8b042c" />
+<img width="1664" height="928" alt="1788725257" src="https://github.com/user-attachments/assets/e6cd79c9-9f92-47c4-903a-3ae7d632d359" />
+<img width="1664" height="928" alt="1788725288" src="https://github.com/user-attachments/assets/0f8e4154-7021-4b89-bd26-abcbf806e643" />
+<img width="1664" height="928" alt="1788725293" src="https://github.com/user-attachments/assets/1c4c07e1-7de2-424f-a65e-7d7e6235147c" />
+<img width="1664" height="928" alt="1788725293" src="https://github.com/user-attachments/assets/c5bfb7a3-bb5b-435b-bb8e-23ffae261ca3" />
+<img width="1664" height="928" alt="1788725293" src="https://github.com/user-attachments/assets/8c809eb7-30fe-424e-a36a-f966fc8a14e5" />
+<img width="1664" height="928" alt="1788725293" src="https://github.com/user-attachments/assets/3d8ef169-7481-4650-b021-a2f65a49bcf2" />
+<img width="1664" height="928" alt="1788725337" src="https://github.com/user-attachments/assets/c966a530-a663-49d9-8282-2b7e05972637" />
+<img width="1664" height="928" alt="1788725365" src="https://github.com/user-attachments/assets/ef701aa2-0875-47ad-a347-8b71a5a3b275" />
+<img width="1664" height="928" alt="1788725370" src="https://github.com/user-attachments/assets/87764303-cf0a-445e-8b21-377b07af2669" />
+<img width="1664" height="928" alt="1788725375" src="https://github.com/user-attachments/assets/95c1ed65-347c-4dd2-9474-7ad6f6d4d99f" />
+<img width="1664" height="928" alt="1788725402" src="https://github.com/user-attachments/assets/39391969-42f3-4363-b858-b41b985a73b3" />
+<img width="1664" height="928" alt="1788725408" src="https://github.com/user-attachments/assets/5a1663ae-3028-4a50-b992-493cb37dfea7" />
+
+
 Here is the complete, professionally formatted Voiceover and Audio Script for the 30-shot storyboard. It is designed for a cinematic, high-end corporate video, utilizing a primary Narrator alongside Trady and Clara as speaking characters to create a dynamic, engaging narrative. 
 
 ***
