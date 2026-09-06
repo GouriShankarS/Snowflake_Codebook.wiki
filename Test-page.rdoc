@@ -1,1 +1,290 @@
-T
+Meet Trady & Clara
+
+Powered by Snowflake Cortex AI Agents
+
+Executive 3D Enterprise Movie Script (3–5 Minutes)
+
+⸻
+
+Scene 1 — The Future of Intelligent Healthcare Begins
+
+Duration: 20 seconds
+
+Visual
+
+A cinematic sunrise sweeps across London and Salford Quays, Manchester.
+
+Drone shots glide over:
+
+* Canary Wharf
+* Tower Bridge
+* St Paul’s Cathedral
+* Salford Quays
+* MediaCityUK
+* Modern healthcare campuses and corporate offices
+
+Blue and purple streams of light connect buildings, hospitals and businesses, forming a living network across the UK.
+
+The Snowflake Cortex logo emerges from flowing data particles.
+
+Narrator (British English)
+
+“Every day, thousands of decisions shape the future of healthcare and insurance.
+
+Decisions about members.
+Claims.
+Revenue.
+Risk.
+Growth.
+
+But the most powerful decisions begin with trusted data.”
+
+Visual transition: Two glowing silhouettes begin to materialise into lifelike AI professionals.
+
+“Meet Trady and Clara — intelligent AI agents powered by Snowflake Cortex.”
+
+⸻
+
+Scene 2 — Meet Trady, Your Trading Intelligence Agent
+
+Duration: 60–70 seconds
+
+Visual
+
+Canary Wharf transforms into a futuristic executive workspace.
+
+Trady walks confidently through holographic dashboards that respond to his gestures.
+
+Blue enterprise visuals illuminate around him.
+
+Character
+
+* Ultra-realistic 3D British professional.
+* Male voice with a warm, trustworthy UK accent.
+* Smart navy suit with subtle Snowflake-inspired holographic details.
+
+Trady Voiceover
+
+“Hello. I’m Trady — your Trading Intelligence Agent.
+
+I transform membership and trading data into commercial intelligence, helping teams understand how customers interact with products and where the business grows next.”
+
+Holographic Data Model Appears
+
+Floating data tiles assemble into one connected semantic model.
+
+Membership Intelligence Includes
+
+* Customer Profiles
+* Memberships & Policies
+* PMI, Dental, Cash Plan & Well+
+* Premium Income
+* Renewals & Retention
+* Lapses & Transfers
+* Digital Engagement
+* Trading Performance
+
+AI Demonstration
+
+Dashboards animate instantly as questions appear.
+
+“Which products are growing fastest?”
+
+A live growth dashboard appears.
+
+“Which customer segments have the highest retention?”
+
+Customer heatmaps illuminate across the UK.
+
+“How much premium growth did we deliver this quarter?”
+
+Revenue charts animate in real time.
+
+Trady
+
+“I don’t just show data.
+
+I reveal trends, predict customer behaviour, identify growth opportunities, and generate executive-ready insights in plain English — instantly.”
+
+⸻
+
+Scene 3 — Meet Clara, Your Claims Intelligence Agent
+
+Duration: 70 seconds
+
+Visual
+
+Transition to the waterfront at Salford Quays.
+
+The environment becomes a futuristic healthcare analytics centre.
+
+Green and purple holographic claims dashboards surround Clara.
+
+Character
+
+* Ultra-realistic British female professional.
+* Female voice with a confident UK accent.
+* Elegant white and deep-blue business attire with intelligent holographic accents.
+
+Clara Voiceover
+
+“Hello. I’m Clara — your Claims Intelligence Agent.
+
+I transform claims data into healthcare intelligence, helping teams understand cost, utilisation, outcomes and financial performance.”
+
+Claims Data Model Builds Live
+
+Thousands of claims connect providers, treatments and members into one governed data model.
+
+Claims Intelligence Includes
+
+* Claims Incurred & Paid
+* Claimants
+* Claims Frequency
+* Cost per Claimant
+* Cost per Life
+* Medical Conditions
+* Treatments & Procedures
+* Healthcare Providers
+* Specialties
+* Product Performance
+* Loss Ratios
+* Claims Inflation
+
+AI Demonstration
+
+Questions appear naturally.
+
+“Which conditions are driving claims inflation?”
+
+Mental Health, Cancer and Orthopaedics emerge as interactive insights.
+
+“Which providers contribute most to costs?”
+
+Hospital networks light up across the UK.
+
+“Which products have the highest claims utilisation?”
+
+PMI, Dental and Cash Plan analytics appear.
+
+Clara
+
+“I explain not only what happened, but why it happened — revealing the drivers behind healthcare costs, utilisation and performance.”
+
+⸻
+
+Scene 4 — Trady + Clara: Better Together
+
+Duration: 60 seconds
+
+Visual
+
+A modern Snowflake Cortex Command Centre overlooking London’s financial district.
+
+Trady and Clara stand side by side.
+
+Blue and green intelligence streams merge into one unified enterprise dashboard.
+
+Narrator
+
+“Membership intelligence meets claims intelligence — connected through one trusted enterprise platform.”
+
+Live AI Experience
+
+A stakeholder types:
+
+“How profitable is our membership growth?”
+
+Trady Responds
+
+“Membership has grown across key customer segments.
+Premium income is increasing.
+Retention remains strong.”
+
+Clara Responds
+
+“Claims frequency is stable.
+Healthcare costs remain within expected ranges.
+Loss ratios continue to improve.”
+
+Unified Executive Dashboard
+
+Show:
+
+* Member Growth
+* Premium Revenue
+* Claims Utilisation
+* Retention Rate
+* Loss Ratio
+* Predictive Forecasts
+* AI Executive Summary
+
+Together
+
+“By combining membership growth with claims performance, we deliver a complete picture of business health — helping leaders make faster, smarter and more confident decisions.”
+
+⸻
+
+Scene 5 — Governance, Trust & Responsible AI
+
+Duration: 45 seconds
+
+Visual
+
+Snowflake Cortex becomes the centre of a secure enterprise data cloud.
+
+Encrypted pipelines flow between systems.
+
+Shield icons, governance badges and audit trails animate around Trady and Clara.
+
+Trady
+
+“Every insight I provide comes from approved membership and trading datasets — never disconnected spreadsheets.”
+
+Clara
+
+“Every claim insight comes from governed enterprise data models with trusted healthcare datasets.”
+
+Together
+
+“We operate within strict company guardrails, using secure semantic models, role-based access controls, audit-ready governance, and privacy-by-design to protect customer data at every step.”
+
+⸻
+
+Scene 6 — Closing: The Future is Here
+
+Duration: 30 seconds
+
+Visual
+
+The camera pulls back to reveal Trady and Clara standing together against the London skyline.
+
+Snowflake Cortex glows behind them as the UK data network lights up.
+
+Final Message
+
+Trady
+
+“Alone, I deliver powerful membership and trading intelligence.”
+
+Clara
+
+“Alone, I deliver trusted claims intelligence.”
+
+Together
+
+“Together, we connect customer growth, commercial performance and healthcare outcomes through one intelligent platform.”
+
+Closing Narrator
+
+“Powered by Snowflake Cortex.
+Governed by trusted enterprise data.
+Built to help every stakeholder make faster, smarter and more confident decisions.”
+
+Final Screen
+
+TRADY & CLARA
+
+Powered by Snowflake Cortex
+
+Trusted AI • Governed Intelligence • Protected Customer Data
