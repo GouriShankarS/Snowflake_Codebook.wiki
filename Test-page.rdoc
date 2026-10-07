@@ -1,294 +1,552 @@
-Trady & Clara — Snowflake Cortex AI Agents (Executive 3D Video Prompt)
+Absolutely. The key idea is not to translate R syntax line-by-line. When moving R analytics into Snowflake, you usually want to translate the data-processing intent into Snowpark Python, keeping as much computation inside Snowflake as possible.
 
-Create a premium 3–5 minute cinematic 3D enterprise explainer video set in the United Kingdom, showcasing two ultra-realistic AI agents powered by Snowflake Cortex. The video should feel like a Fortune 500 healthcare technology presentation with lifelike 3D human personas, futuristic holographic dashboards, and modern London and Salford quays Manchester corporate environments .
+Snowflake’s Snowpark Python API lets Python manipulate Snowflake tables/DataFrames, and Python stored procedures can execute that logic inside Snowflake. 
 
-Meet Trady & Clara
+1. The overall R → Snowflake Python approach
 
-Powered by Snowflake Cortex AI Agents
+A typical migration looks like this:
 
-Executive 3D Enterprise Movie Script (3–5 Minutes)
+R code
+  │
+  ├── dplyr / data.table ──────► Snowpark DataFrame
+  │
+  ├── mutate / filter ─────────► with_column / filter
+  │
+  ├── group_by / summarise ────► group_by / agg
+  │
+  ├── lm / glm ────────────────► Snowflake ML / Python libraries
+  │
+  ├── predict ─────────────────► Snowflake ML model
+  │
+  └── ggplot2 ─────────────────► Python / Snowflake results
+                                      │
+                                      ▼
+                                Snowflake tables
 
-⸻
+And Cortex Code can be used as the coding assistant/agent to take existing R code and generate/refactor the Snowflake Python implementation.
 
-Scene 1 — The Future of Intelligent Healthcare Begins
-
-Duration: 20 seconds
-
-Visual
-
-A cinematic sunrise sweeps across London and Salford Quays, Manchester.
-
-Drone shots glide over:
-
-* Canary Wharf
-* Tower Bridge
-* St Paul’s Cathedral
-* Salford Quays
-* MediaCityUK
-* Modern healthcare campuses and corporate offices
-
-Blue and purple streams of light connect buildings, hospitals and businesses, forming a living network across the UK.
-
-The Snowflake Cortex logo emerges from flowing data particles.
-
-Narrator (British English)
-
-“Every day, thousands of decisions shape the future of healthcare and insurance.
-
-Decisions about members.
-Claims.
-Revenue.
-Risk.
-Growth.
-
-But the most powerful decisions begin with trusted data.”
-
-Visual transition: Two glowing silhouettes begin to materialise into lifelike AI professionals.
-
-“Meet Trady and Clara — intelligent AI agents powered by Snowflake Cortex.”
+Snowflake also provides a Cortex Code Agent SDK for Python, so Cortex Code can be integrated into Python-based workflows programmatically. 
 
 ⸻
 
-Scene 2 — Meet Trady, Your Trading Intelligence Agent
+2. Example 1 — R dplyr → Snowpark Python
 
-Duration: 60–70 seconds
+Suppose your R code is:
 
-Visual
+library(dplyr)
+result <- customers %>%
+  filter(country == "UK") %>%
+  mutate(
+    revenue = quantity * price,
+    revenue_band = ifelse(revenue > 1000, "HIGH", "LOW")
+  ) %>%
+  group_by(customer_id) %>%
+  summarise(
+    total_revenue = sum(revenue),
+    orders = n()
+  ) %>%
+  arrange(desc(total_revenue))
 
-Canary Wharf transforms into a futuristic executive workspace.
+Snowpark Python
 
-Trady walks confidently through holographic dashboards that respond to his gestures.
+from snowflake.snowpark import Session
+from snowflake.snowpark.functions import (
+    col,
+    sum,
+    count,
+    when
+)
+customers = session.table("CUSTOMERS")
+result = (
+    customers
+    .filter(col("COUNTRY") == "UK")
+    .with_column(
+        "REVENUE",
+        col("QUANTITY") * col("PRICE")
+    )
+    .with_column(
+        "REVENUE_BAND",
+        when(col("REVENUE") > 1000, "HIGH")
+        .otherwise("LOW")
+    )
+    .group_by("CUSTOMER_ID")
+    .agg(
+        sum(col("REVENUE")).alias("TOTAL_REVENUE"),
+        count("*").alias("ORDERS")
+    )
+    .sort(col("TOTAL_REVENUE").desc())
+)
+result.show()
 
-Blue enterprise visuals illuminate around him.
-
-Character
-
-* Ultra-realistic 3D British professional.
-* Male voice with a warm, trustworthy UK accent.
-* Smart navy suit with subtle Snowflake-inspired holographic details.
-
-Trady Voiceover
-
-“Hello. I’m Trady — your Trading Intelligence Agent.
-
-I transform membership and trading data into commercial intelligence, helping teams understand how customers interact with products and where the business grows next.”
-
-Holographic Data Model Appears
-
-Floating data tiles assemble into one connected semantic model.
-
-Membership Intelligence Includes
-
-* Customer Profiles
-* Memberships & Policies
-* PMI, Dental, Cash Plan & Well+
-* Premium Income
-* Renewals & Retention
-* Lapses & Transfers
-* Digital Engagement
-* Trading Performance
-
-AI Demonstration
-
-Dashboards animate instantly as questions appear.
-
-“Which products are growing fastest?”
-
-A live growth dashboard appears.
-
-“Which customer segments have the highest retention?”
-
-Customer heatmaps illuminate across the UK.
-
-“How much premium growth did we deliver this quarter?”
-
-Revenue charts animate in real time.
-
-Trady
-
-“I don’t just show data.
-
-I reveal trends, predict customer behaviour, identify growth opportunities, and generate executive-ready insights in plain English — instantly.”
+The important point is that this isn’t ordinary local pandas processing. The Snowpark DataFrame represents operations that Snowflake can execute against the underlying data.
 
 ⸻
 
-Scene 3 — Meet Clara, Your Claims Intelligence Agent
+3. Example 2 — R data.table
 
-Duration: 70 seconds
+R:
 
-Visual
+library(data.table)
+dt <- fread("sales.csv")
+result <- dt[
+  country == "UK",
+  .(
+    revenue = sum(quantity * price),
+    avg_price = mean(price),
+    orders = .N
+  ),
+  by = customer_id
+]
 
-Transition to the waterfront at Salford Quays.
+A Snowpark version could be:
 
-The environment becomes a futuristic healthcare analytics centre.
+from snowflake.snowpark.functions import (
+    col,
+    sum,
+    avg,
+    count
+)
+sales = session.table("SALES")
+result = (
+    sales
+    .filter(col("COUNTRY") == "UK")
+    .group_by("CUSTOMER_ID")
+    .agg(
+        sum(col("QUANTITY") * col("PRICE")).alias("REVENUE"),
+        avg(col("PRICE")).alias("AVG_PRICE"),
+        count("*").alias("ORDERS")
+    )
+)
+result.show()
 
-Green and purple holographic claims dashboards surround Clara.
+Notice that the CSV-loading step may disappear entirely if the data is already in Snowflake.
 
-Character
+That’s one of the biggest benefits of the migration:
 
-* Ultra-realistic British female professional.
-* Female voice with a confident UK accent.
-* Elegant white and deep-blue business attire with intelligent holographic accents.
+R
+CSV
+ ↓
+R memory
+ ↓
+data.table
+ ↓
+results
 
-Clara Voiceover
+becomes:
 
-“Hello. I’m Clara — your Claims Intelligence Agent.
-
-I transform claims data into healthcare intelligence, helping teams understand cost, utilisation, outcomes and financial performance.”
-
-Claims Data Model Builds Live
-
-Thousands of claims connect providers, treatments and members into one governed data model.
-
-Claims Intelligence Includes
-
-* Claims Incurred & Paid
-* Claimants
-* Claims Frequency
-* Cost per Claimant
-* Cost per Life
-* Medical Conditions
-* Treatments & Procedures
-* Healthcare Providers
-* Specialties
-* Product Performance
-* Loss Ratios
-* Claims Inflation
-
-AI Demonstration
-
-Questions appear naturally.
-
-“Which conditions are driving claims inflation?”
-
-Mental Health, Cancer and Orthopaedics emerge as interactive insights.
-
-“Which providers contribute most to costs?”
-
-Hospital networks light up across the UK.
-
-“Which products have the highest claims utilisation?”
-
-PMI, Dental and Cash Plan analytics appear.
-
-Clara
-
-“I explain not only what happened, but why it happened — revealing the drivers behind healthcare costs, utilisation and performance.”
+Snowflake table
+       ↓
+Snowpark
+       ↓
+Snowflake compute
+       ↓
+Snowflake table
 
 ⸻
 
-Scene 4 — Trady + Clara: Better Together
+4. Example 3 — R case_when
 
-Duration: 60 seconds
+R:
 
-Visual
+customers <- customers %>%
+  mutate(
+    customer_segment = case_when(
+      revenue >= 10000 ~ "Platinum",
+      revenue >= 5000  ~ "Gold",
+      revenue >= 1000  ~ "Silver",
+      TRUE             ~ "Bronze"
+    )
+  )
 
-A modern Snowflake Cortex Command Centre overlooking London’s financial district.
+Snowpark:
 
-Trady and Clara stand side by side.
+from snowflake.snowpark.functions import col, when
+customers = customers.with_column(
+    "CUSTOMER_SEGMENT",
+    when(col("REVENUE") >= 10000, "Platinum")
+    .when(col("REVENUE") >= 5000, "Gold")
+    .when(col("REVENUE") >= 1000, "Silver")
+    .otherwise("Bronze")
+)
 
-Blue and green intelligence streams merge into one unified enterprise dashboard.
-
-Narrator
-
-“Membership intelligence meets claims intelligence — connected through one trusted enterprise platform.”
-
-Live AI Experience
-
-A stakeholder types:
-
-“How profitable is our membership growth?”
-
-Trady Responds
-
-“Membership has grown across key customer segments.
-Premium income is increasing.
-Retention remains strong.”
-
-Clara Responds
-
-“Claims frequency is stable.
-Healthcare costs remain within expected ranges.
-Loss ratios continue to improve.”
-
-Unified Executive Dashboard
-
-Show:
-
-* Member Growth
-* Premium Revenue
-* Claims Utilisation
-* Retention Rate
-* Loss Ratio
-* Predictive Forecasts
-* AI Executive Summary
-
-Together
-
-“By combining membership growth with claims performance, we deliver a complete picture of business health — helping leaders make faster, smarter and more confident decisions.”
+This is a very common automated conversion pattern for Cortex Code.
 
 ⸻
 
-Scene 5 — Governance, Trust & Responsible AI
+5. Example 4 — R joins
 
-Duration: 45 seconds
+R:
 
-Visual
+result <- customers %>%
+  left_join(
+    orders,
+    by = "customer_id"
+  )
 
-Snowflake Cortex becomes the centre of a secure enterprise data cloud.
+Snowpark:
 
-Encrypted pipelines flow between systems.
+result = customers.join(
+    orders,
+    customers["CUSTOMER_ID"] == orders["CUSTOMER_ID"],
+    how="left"
+)
 
-Shield icons, governance badges and audit trails animate around Trady and Clara.
+With selected columns:
 
-Trady
-
-“Every insight I provide comes from approved membership and trading datasets — never disconnected spreadsheets.”
-
-Clara
-
-“Every claim insight comes from governed enterprise data models with trusted healthcare datasets.”
-
-Together
-
-“We operate within strict company guardrails, using secure semantic models, role-based access controls, audit-ready governance, and privacy-by-design to protect customer data at every step.”
+result = (
+    customers
+    .join(
+        orders,
+        customers["CUSTOMER_ID"] == orders["CUSTOMER_ID"],
+        how="left"
+    )
+    .select(
+        customers["CUSTOMER_ID"],
+        customers["CUSTOMER_NAME"],
+        orders["ORDER_DATE"],
+        orders["AMOUNT"]
+    )
+)
 
 ⸻
 
-Scene 6 — Closing: The Future is Here
+6. Example 5 — R statistical model
 
-Duration: 30 seconds
+This is where migration becomes more interesting.
 
-Visual
+Suppose you have:
 
-The camera pulls back to reveal Trady and Clara standing together against the London skyline.
+model <- lm(
+  revenue ~ age + income + tenure,
+  data = customers
+)
+summary(model)
+predictions <- predict(
+  model,
+  newdata = customers
+)
 
-Snowflake Cortex glows behind them as the UK data network lights up.
+A naïve Python conversion might be:
 
-Final Message
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+df = customers.to_pandas()
+X = df[["AGE", "INCOME", "TENURE"]]
+y = df["REVENUE"]
+model = LinearRegression()
+model.fit(X, y)
+df["PREDICTION"] = model.predict(X)
 
-Trady
+But this isn’t necessarily the best Snowflake architecture because you’re pulling the data into Python memory.
 
-“Alone, I deliver powerful membership and trading intelligence.”
+For production Snowflake workloads, you should consider Snowflake’s ML capabilities or a Snowpark-based implementation instead.
 
-Clara
+The general architecture becomes:
 
-“Alone, I deliver trusted claims intelligence.”
+Snowflake table
+      │
+      ▼
+Snowflake ML / Snowpark
+      │
+      ├── train
+      ├── evaluate
+      └── predict
+      │
+      ▼
+Snowflake table
 
-Together
+This is especially important for large datasets.
 
-“Together, we connect customer growth, commercial performance and healthcare outcomes through one intelligent platform.”
+⸻
 
-Closing Narrator
+7. Example 6 — R summarise() → Snowpark
 
-“Powered by Snowflake Cortex.
-Governed by trusted enterprise data.
-Built to help every stakeholder make faster, smarter and more confident decisions.”
+R:
 
-Final Screen
+sales %>%
+  group_by(region, product) %>%
+  summarise(
+    sales = sum(amount),
+    avg_sales = mean(amount),
+    transactions = n()
+  )
 
-TRADY & CLARA
+Snowpark:
 
-Powered by Snowflake Cortex
+from snowflake.snowpark.functions import (
+    col,
+    sum,
+    avg,
+    count
+)
+result = (
+    sales
+    .group_by("REGION", "PRODUCT")
+    .agg(
+        sum(col("AMOUNT")).alias("SALES"),
+        avg(col("AMOUNT")).alias("AVG_SALES"),
+        count("*").alias("TRANSACTIONS")
+    )
+)
 
-Trusted AI • Governed Intelligence • Protected Customer Data
+⸻
+
+8. Now bring in Cortex Code
+
+This is where your requested “R code → Snowflake Python using Cortex Code” workflow becomes useful.
+
+Imagine you have a file:
+
+customer_analysis.R
+
+containing:
+
+library(dplyr)
+customer_summary <- customers %>%
+  filter(status == "ACTIVE") %>%
+  mutate(
+    revenue = quantity * price
+  ) %>%
+  group_by(customer_id) %>%
+  summarise(
+    total_revenue = sum(revenue),
+    avg_revenue = mean(revenue),
+    orders = n()
+  ) %>%
+  arrange(desc(total_revenue))
+
+You could give Cortex Code a task along these lines:
+
+Convert customer_analysis.R to Snowpark Python.
+Requirements:
+1. Use Snowpark DataFrame APIs.
+2. Do not load the entire table into pandas.
+3. Preserve the logic of the R code.
+4. Assume CUSTOMERS is a Snowflake table.
+5. Use Snowflake column names in uppercase.
+6. Create a function called customer_analysis(session).
+7. Return a Snowpark DataFrame.
+8. Explain any R functionality that has no direct Snowpark equivalent.
+9. Optimize the resulting code for execution inside Snowflake.
+
+The resulting implementation should look approximately like:
+
+from snowflake.snowpark import Session
+from snowflake.snowpark.functions import (
+    col,
+    sum,
+    avg,
+    count
+)
+def customer_analysis(session: Session):
+    customers = session.table("CUSTOMERS")
+    result = (
+        customers
+        .filter(col("STATUS") == "ACTIVE")
+        .with_column(
+            "REVENUE",
+            col("QUANTITY") * col("PRICE")
+        )
+        .group_by("CUSTOMER_ID")
+        .agg(
+            sum(col("REVENUE")).alias("TOTAL_REVENUE"),
+            avg(col("REVENUE")).alias("AVG_REVENUE"),
+            count("*").alias("ORDERS")
+        )
+        .sort(col("TOTAL_REVENUE").desc())
+    )
+    return result
+
+⸻
+
+9. Turning that into a Snowflake stored procedure
+
+You can then deploy the Python function as a Snowflake stored procedure.
+
+For example:
+
+from snowflake.snowpark.functions import (
+    col,
+    sum,
+    avg,
+    count
+)
+def customer_analysis(session):
+    customers = session.table("CUSTOMERS")
+    result = (
+        customers
+        .filter(col("STATUS") == "ACTIVE")
+        .with_column(
+            "REVENUE",
+            col("QUANTITY") * col("PRICE")
+        )
+        .group_by("CUSTOMER_ID")
+        .agg(
+            sum(col("REVENUE")).alias("TOTAL_REVENUE"),
+            avg(col("REVENUE")).alias("AVG_REVENUE"),
+            count("*").alias("ORDERS")
+        )
+        .sort(col("TOTAL_REVENUE").desc())
+    )
+    result.write.mode("overwrite").save_as_table(
+        "CUSTOMER_SUMMARY"
+    )
+    return "SUCCESS"
+
+Snowflake supports registering Python functions as stored procedures, including specifying packages and permanent deployment. 
+
+You can then call it:
+
+CALL CUSTOMER_ANALYSIS();
+
+⸻
+
+10. Cortex Code can also improve the conversion
+
+I wouldn’t simply ask:
+
+“Convert this R code to Python.”
+
+A much better Cortex Code prompt is:
+
+You are migrating an R analytics application to Snowflake.
+Analyze the attached R code and:
+1. Identify all R packages being used.
+2. Identify input datasets.
+3. Identify transformations.
+4. Identify joins.
+5. Identify aggregations.
+6. Identify statistical models.
+7. Identify outputs.
+8. Convert dplyr/data.table transformations to Snowpark.
+9. Convert statistical models to Snowflake ML where appropriate.
+10. Avoid unnecessary to_pandas() calls.
+11. Push computation into Snowflake whenever possible.
+12. Generate production-quality Python.
+13. Generate unit-test examples.
+14. Explain every part of the R code that could not be directly translated.
+15. Produce a migration report showing:
+   R statement
+   → Snowpark equivalent
+   → Explanation
+   → Potential performance issue
+
+That last part is particularly valuable for a large R estate.
+
+⸻
+
+11. A useful R → Snowpark cheat sheet
+
+R	Snowpark Python
+filter()	.filter()
+select()	.select()
+mutate()	.with_column()
+rename()	.with_column_renamed()
+arrange()	.sort()
+group_by()	.group_by()
+summarise()	.agg()
+left_join()	.join(..., how="left")
+inner_join()	.join(..., how="inner")
+distinct()	.distinct()
+n()	count("*")
+sum()	sum()
+mean()	avg()
+min()	min()
+max()	max()
+ifelse()	when().otherwise()
+case_when()	chained when()
+lag()	lag()
+lead()	lead()
+row_number()	row_number()
+arrange(desc(x))	.sort(col("X").desc())
+
+⸻
+
+12. Where Cortex Code is especially useful
+
+For a small R script, manual conversion is easy.
+
+For something like:
+
+500 R scripts
+       │
+       ├── dplyr
+       ├── data.table
+       ├── tidyr
+       ├── lubridate
+       ├── ggplot2
+       ├── caret
+       ├── randomForest
+       └── custom functions
+
+Cortex Code becomes much more interesting.
+
+I would structure the migration as:
+
+                    R estate
+                       │
+                       ▼
+               Cortex Code analysis
+                       │
+             ┌─────────┴─────────┐
+             ▼                   ▼
+       Simple transforms     Statistical/
+             │                ML models
+             ▼                   ▼
+        Snowpark Python      Snowflake ML
+             │                   │
+             └─────────┬─────────┘
+                       ▼
+                Snowflake tables
+                       │
+                       ▼
+                Tests / validation
+
+The critical step is validation. Don’t assume that code which runs is equivalent code.
+
+For each R program, compare:
+
+R result
+   vs
+Snowflake result
+
+using:
+
+* row counts
+* column counts
+* null counts
+* aggregates
+* distributions
+* sample records
+* model coefficients
+* prediction differences
+
+⸻
+
+13. One important Cortex distinction
+
+There are actually two related things worth separating:
+
+Cortex Code = the AI coding/agent experience that can help you analyze, write, modify and work with Snowflake code.
+
+Cortex AI Functions = Snowflake’s AI functions such as AI_COMPLETE, AI_CLASSIFY, AI_SUMMARIZE, etc. These can be called from Snowpark Python as well. 
+
+So for your migration, the architecture I’d recommend is:
+
+                  R source
+                     │
+                     ▼
+                Cortex Code
+                     │
+          ┌──────────┼──────────┐
+          ▼          ▼          ▼
+       Snowpark   Snowflake   Snowflake
+        Python       SQL         ML
+          │          │          │
+          └──────────┼──────────┘
+                     ▼
+                 Snowflake
+
+And avoid automatically converting everything to pandas. Snowflake’s pandas-on-Snowflake capability exists, but it has compatibility limitations with arbitrary third-party Python libraries. 
+
+If you give me one of your actual R scripts (even a 50–200 line example), I can demonstrate the complete R → Cortex Code prompt → Snowpark Python → Snowflake stored procedure → validation conversion on it.
